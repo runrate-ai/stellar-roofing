@@ -276,3 +276,4 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - Round 2 ad set `52560516198901` start moved from Dec 1 6 AM to Nov 30 9:21 AM CT (Brandon: "can we launch those live right now"). 4 ads active. Budget reads $60/day in Meta (notes said $50); Custom Estimate $80/day.
 - Brandon chose to keep Round 2 at $60/day ($140/day total).
 - Made Google Sheet 'Stellar FB Leads - for Nate' (65 FB leads from GHL, 8 booked, 28 replied) with a 'What happened' dropdown and Notes for Nate. Brandon shares it.
+- Nate marked up the FB leads sheet; removed his 5 colored rows (1 closed -> Won, 1 DNC, 3 he keeps). Added Krystle call/result stages to Facebook Leads, assigned the other 60 to Krystle (56 at 1st Call), took all FB leads out of the AI voice sequence 1.4. Verified by API.
