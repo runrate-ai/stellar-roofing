@@ -286,3 +286,4 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - +52 duplicate from the public booking page explained; Juan's Dec 3 appointment moved to the real contact and his calendar; booking walkthrough image made.
 - Discord booked-call recordings job built and tested locally (not pushed); timesheet appointment-count bug (inactive calendars) fixed in the same change.
 - Fixed the other 8 +52 bookings (6 duplicates, 2 overwritten numbers); cause is the main calendar's booking link, not location.
+- Discord booked-call recordings published (with address); first run succeeded. Krystle's Madison-area upload finished (7,102 new).
