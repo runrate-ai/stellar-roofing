@@ -31,6 +31,7 @@ Reference files: [PPC-LAUNCH.md](PPC-LAUNCH.md) · [PPC-AUDIT.md](PPC-AUDIT.md) 
 | B4 | SaaSSuite: confirm which app this is and its user roles, then apply the same limits | Brandon + Claude |
 | B5 | WAVV: Juan Carlos is Manager (team settings access); move back to Agent if his dialer still works | Brandon + Claude |
 | B6 | Log in as each caller and confirm they see only their own things (Claude does not log in as users) | Brandon |
+| C1 | **Walkthroughs for the callers** after A and B are done: screenshot guides (like `Callers - How to book an appointment.png`) and/or short screen recordings (GIF from the browser, or an MP4 with captions/voice). Record from a caller-level login so they see their own screens: Brandon signs in as a caller or test user in the browser, Claude records | Claude, Brandon signs in |
 
 ## ▶ Callers and bookings (added 2026-11-30)
 
