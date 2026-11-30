@@ -274,3 +274,4 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 
 ## 2026-11-30 (Meta Round 2 early start)
 - Round 2 ad set `52560516198901` start moved from Dec 1 6 AM to Nov 30 9:21 AM CT (Brandon: "can we launch those live right now"). 4 ads active. Budget reads $60/day in Meta (notes said $50); Custom Estimate $80/day.
+- Brandon chose to keep Round 2 at $60/day ($140/day total).
