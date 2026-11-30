@@ -266,3 +266,7 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 ## 2026-11-27 night (timesheet outage)
 - Timesheet down: Neon Free compute quota used up (HTTP 402). Brandon upgraded Neon to Launch; Claude pushed `32393fb` (admin board polls only while visible); live checked.
 - Supabase move parked: stellar-team2 created and linked to Vercel, but the DB password step was too complicated; Oregon stellar-team paused. Local db.js/pg prep left uncommitted.
+
+## 2026-11-29 (timesheet pay rules)
+- Explained paid / working / clocked hours. Built and published (`624b9e8`) quarter-hour paid hours, per-person paydays (Krystle Fri, Juan Carlos Sat, prior Mon-Sun week) and a Pay screen as the admin default. Checked live in Brandon's Chrome.
+- Found Krystle's Fri Nov 27 shift left open until 10 AM Sat (23.5 paid hours); not changed, waiting on Brandon.
