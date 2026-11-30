@@ -288,3 +288,4 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - Fixed the other 8 +52 bookings (6 duplicates, 2 overwritten numbers); cause is the main calendar's booking link, not location.
 - Discord booked-call recordings published (with address); first run succeeded. Krystle's Madison-area upload finished (7,102 new).
 - Deleted the 7 +52 duplicate contacts at Brandon's instruction (checked first; each now returns not found).
+- Appointments sheet columns reordered (contact first, caller last) and workflow 3.5 re-mapped/tested; Krystle's board 'mark hot' rule off and hot labels cleared; Krystle's Nov 30 duplicate booking cancelled (no notification). TODO 'Callers and bookings' added.

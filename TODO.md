@@ -4,11 +4,22 @@ The one list for PPC, SEO, and website work, **in priority order**. Work top to 
 
 Brandon's own action items are also GHL tasks (with due dates), on the internal contact **"Stellar Game Plan (internal)"**, assigned to Brandon.
 
-**Last updated:** 2026-10-17
+**Last updated:** 2026-11-30
 
 Reference files: [PPC-LAUNCH.md](PPC-LAUNCH.md) · [PPC-AUDIT.md](PPC-AUDIT.md) · [CONTENT-PLAN.md](CONTENT-PLAN.md) · [LOCAL-SEO-AUDIT.md](LOCAL-SEO-AUDIT.md) · [LINK-PROSPECTS.md](LINK-PROSPECTS.md) · [KEYWORD-AUDIT.md](KEYWORD-AUDIT.md) · [BLOG_CONFIG.md](BLOG_CONFIG.md) · [TOMORROW.md](TOMORROW.md) (original funnel launch notes)
 
 > **Where we left off, and what's next, lives in [brain/NOW.md](brain/NOW.md).** This file is the full list.
+
+## ▶ Callers and bookings (added 2026-11-30)
+
+| # | Task | Who | Urgency |
+|---|---|---|---|
+| 1 | Give Juan Carlos his own booking link (`https://api.leadconnectorhq.com/widget/booking/t9KNhArH3PxkfUXlUycw`) or have him book inside GHL; never the main calendar's link (it saves +52 numbers) | Brandon | **Now** |
+| 2 | Send both callers `Desktop/Callers - How to book an appointment.png`; tell them to leave email blank instead of typing made-up emails | Brandon | **Now** |
+| 3 | Call/text Juan's Dec 1 and Dec 3 homeowners: their confirmation texts never arrived (+52 problem) | Brandon/Nate | **Today** |
+| 4 | Check Krystle's next WAVV calls are recorded (0 of 1,903 recorded through Nov 30 noon); first Discord post with audio confirms it | Claude | Next session |
+| 5 | Share the appointments sheet with Nate (and callers if wanted) | Brandon | Soon |
+| 6 | ✅ 2026-11-30 Appointments sheet + workflow 3.5 live; Discord booked-call recordings live; Krystle's Madison-area list (7,102) on her board; +52 bookings fixed and 7 duplicates deleted; Krystle's Nov 30 duplicate booking cancelled | Done | |
 
 ## ▶ Next up (added 2026-10-14, with urgency and time)
 
