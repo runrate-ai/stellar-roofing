@@ -352,8 +352,8 @@ function PayView({ report, onOpenWeek }) {
             <Card key={p.id} title={p.name}>
               <p className="text-sm font-semibold text-text-muted">{isToday ? 'Pay today' : 'Next payday'}: <span className="text-text-dark">{WEEKDAYS[p.payDay]}, {shortDay(n.payday)}</span></p>
               <p className="mt-1 text-4xl font-bold tabular-nums text-primary">{dollars(n.pay)}</p>
-              <p className="mt-1 text-sm text-text-muted">{hrs(n.seconds)} hours × {p.hourlyRate === null ? 'no rate' : `$${p.hourlyRate.toFixed(2)}/hr`}, for {shortDay(n.monday)} to {shortDay(n.sunday)}</p>
-              {!n.finished && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">This week isn&apos;t over yet, so this amount can still go up.</p>}
+              <p className="mt-1 text-sm text-text-muted">{hrs(n.seconds)} hours × {p.hourlyRate === null ? 'no rate' : `$${p.hourlyRate.toFixed(2)}/hr`}, for {formatDay(n.from)} to {formatDay(n.to)}</p>
+              {!n.finished && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">This pay week isn&apos;t over yet, so this amount can still go up.</p>}
               <ul className="mt-3 divide-y divide-slate-100 text-sm">
                 {n.days.map((d) => (
                   <li key={d.day} className="flex items-center justify-between gap-2 py-1.5">
@@ -361,17 +361,17 @@ function PayView({ report, onOpenWeek }) {
                     <span className="tabular-nums text-text-muted"><span className="mr-2 text-xs">{formatHours(d.seconds)}</span>{hrs(d.seconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{d.pay === null ? '' : `$${d.pay.toFixed(2)}`}</span></span>
                   </li>
                 ))}
-                {!n.days.length && <li className="py-1.5 text-text-muted">No hours yet this week.</li>}
+                {!n.days.length && <li className="py-1.5 text-text-muted">No hours yet this pay week.</li>}
               </ul>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-text-muted">
-                <span>Last payday {shortDay(p.previous.payday)}: {dollars(p.previous.pay)} for {hrs(p.previous.seconds)} hrs ({shortDay(p.previous.monday)} to {shortDay(p.previous.sunday)})</span>
-                <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onOpenWeek(n.monday)}>See or fix this week</button>
+                <span>Last payday {shortDay(p.previous.payday)}: {dollars(p.previous.pay)} for {hrs(p.previous.seconds)} hrs ({shortDay(p.previous.from)} to {shortDay(p.previous.to)})</span>
+                <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onOpenWeek(mondayOf(n.to))}>See or fix these days</button>
               </div>
             </Card>
           );
         })}
       </div>
-      <p className="text-xs text-text-muted">Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Each payday pays the Monday to Sunday week before it. * = hours set by hand.</p>
+      <p className="text-xs text-text-muted">Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Each payday pays the 7 days ending on that payday, payday included (Krystle: Saturday to Friday; Juan Carlos: through Saturday). * = hours set by hand.</p>
     </>
   );
 }
