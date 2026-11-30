@@ -271,3 +271,6 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - Explained paid / working / clocked hours. Built and published (`624b9e8`) quarter-hour paid hours, per-person paydays (Krystle Fri, Juan Carlos Sat, prior Mon-Sun week) and a Pay screen as the admin default. Checked live in Brandon's Chrome.
 - Krystle's Fri Nov 27 shift (left open until 10 AM Sat) edited to end 6:00 PM at Brandon's OK.
 - Pay weeks changed to end on the payday (Krystle Sat-Fri, Juan Carlos through Sat), pushed `2983856`, checked live.
+
+## 2026-11-30 (Meta Round 2 early start)
+- Round 2 ad set `52560516198901` start moved from Dec 1 6 AM to Nov 30 9:21 AM CT (Brandon: "can we launch those live right now"). 4 ads active. Budget reads $60/day in Meta (notes said $50); Custom Estimate $80/day.
