@@ -282,3 +282,6 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 ## 2026-11-30 (caller appointments sheet)
 - Made the 'Stellar Booked Appointments - Callers' sheet (Nate's outcome dropdown) and GHL workflow 3.5 (draft) that adds a row when Krystle's or Juan's calendar gets a booking; tested with the test contact.
 - Juan's calendar matched to Krystle's live calendar (hdAJ...), green; Krystle red. Brandon connected his Google account in GHL.
+- Krystle: Antioch board cleared (4,440), board renamed Madison Area - Cold (Krystle), 7,151-contact Madison/Hermitage/Old Hickory list uploading.
+- +52 duplicate from the public booking page explained; Juan's Dec 3 appointment moved to the real contact and his calendar; booking walkthrough image made.
+- Discord booked-call recordings job built and tested locally (not pushed); timesheet appointment-count bug (inactive calendars) fixed in the same change.
