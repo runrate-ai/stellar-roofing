@@ -10,6 +10,28 @@ Reference files: [PPC-LAUNCH.md](PPC-LAUNCH.md) · [PPC-AUDIT.md](PPC-AUDIT.md) 
 
 > **Where we left off, and what's next, lives in [brain/NOW.md](brain/NOW.md).** This file is the full list.
 
+## ▶ Due by Wed 2026-12-02 (48 hours, added 2026-11-30)
+
+**A. Automated follow-ups for the callers' bookings** (Krystle and Juan Carlos's calendars)
+
+| # | Step | Who |
+|---|---|---|
+| A1 | Pick the messages and timing: confirmation right after booking, reminder the day before, reminder the morning of, no-show text, follow-up after the inspection | Brandon (Claude drafts the texts) |
+| A2 | List every workflow that already fires on a booking (the "Hi …, it's Nate" confirmation, No-Show: Disposition, 2.5 booked tag, CAPI) so nobody gets two texts | Claude |
+| A3 | Build one workflow for the two caller calendars: texts from (629) 356-4290, Mon-Sat quiet hours, stops if cancelled or rescheduled, skips DND | Claude |
+| A4 | Test with the test contact, then Brandon publishes | Claude, then Brandon |
+
+**B. Lock down what the callers can see and do**
+
+| # | Step | Who |
+|---|---|---|
+| B1 | List what Krystle and Juan Carlos can access today in GHL (Juan has bulk actions, which includes export and delete) | Claude |
+| B2 | Decide what each needs: only their assigned contacts, conversations, their own calendar, their own pipeline; no settings, automations, marketing, payments, reporting, export or delete | Brandon |
+| B3 | Apply it in GHL (Settings > Team > each user), including calendar access to their own calendar only | Claude |
+| B4 | SaaSSuite: confirm which app this is and its user roles, then apply the same limits | Brandon + Claude |
+| B5 | WAVV: Juan Carlos is Manager (team settings access); move back to Agent if his dialer still works | Brandon + Claude |
+| B6 | Log in as each caller and confirm they see only their own things (Claude does not log in as users) | Brandon |
+
 ## ▶ Callers and bookings (added 2026-11-30)
 
 | # | Task | Who | Urgency |

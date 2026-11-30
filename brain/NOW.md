@@ -132,6 +132,7 @@ Brandon starts **short, separate sessions per task**; say "wrap up" before closi
 
 ## What Claude does next
 
+- **Due Wed 2026-12-02 (Brandon's 48-hour list, TODO.md top section):** (A) automated follow-ups for the callers' bookings, (B) caller permissions in GHL, SaaSSuite and WAVV. Start by asking Brandon the A1/B2 choices and what SaaSSuite is.
 - **Meta check around Dec 5-8:** Round 2 (`52560516198901`, started early 2026-11-30 9:21 AM CT at Brandon's request; budget **$60/day**, Brandon: "Keep $60"; with Custom Estimate $80 that is $140/day, ~$4,250/mo) and Custom Estimate ($80/day): leads in GHL, cost per lead, bookings; Wave 1 is paused. No edits through Cyber Monday.
 - **Meta pixel and tracking** once Brandon sends the pixel ID: pixel + Conversions API on the funnel and main site, lead event on `/thank-you`, UTM format, read-only Meta reporting.
 - **Recheck indexing** on 2026-10-23: `/goodlettsville` (new URL), storm-damage, Franklin, Brentwood.
