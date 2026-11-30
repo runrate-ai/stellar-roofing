@@ -285,3 +285,4 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - Krystle: Antioch board cleared (4,440), board renamed Madison Area - Cold (Krystle), 7,151-contact Madison/Hermitage/Old Hickory list uploading.
 - +52 duplicate from the public booking page explained; Juan's Dec 3 appointment moved to the real contact and his calendar; booking walkthrough image made.
 - Discord booked-call recordings job built and tested locally (not pushed); timesheet appointment-count bug (inactive calendars) fixed in the same change.
+- Fixed the other 8 +52 bookings (6 duplicates, 2 overwritten numbers); cause is the main calendar's booking link, not location.
