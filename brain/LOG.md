@@ -269,4 +269,5 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 
 ## 2026-11-29 (timesheet pay rules)
 - Explained paid / working / clocked hours. Built and published (`624b9e8`) quarter-hour paid hours, per-person paydays (Krystle Fri, Juan Carlos Sat, prior Mon-Sun week) and a Pay screen as the admin default. Checked live in Brandon's Chrome.
-- Found Krystle's Fri Nov 27 shift left open until 10 AM Sat (23.5 paid hours); not changed, waiting on Brandon.
+- Krystle's Fri Nov 27 shift (left open until 10 AM Sat) edited to end 6:00 PM at Brandon's OK.
+- Pay weeks changed to end on the payday (Krystle Sat-Fri, Juan Carlos through Sat), pushed `2983856`, checked live.
