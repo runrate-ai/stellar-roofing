@@ -26,7 +26,7 @@ Reference files: [PPC-LAUNCH.md](PPC-LAUNCH.md) · [PPC-AUDIT.md](PPC-AUDIT.md) 
 | # | Step | Who |
 |---|---|---|
 | B1 | List what Krystle and Juan Carlos can access today in GHL (Juan has bulk actions, which includes export and delete) | Claude |
-| B2 | Decide what each needs: only their assigned contacts, conversations, their own calendar, their own pipeline; no settings, automations, marketing, payments, reporting, export or delete | Brandon |
+| B2 | Goal (Brandon): each caller sees **only their own list, leads and appointments**, plus only the tabs needed for that (likely Contacts, Conversations, Calendars, Opportunities, WAVV). Everything else hidden: settings, automations, marketing, payments, reporting, sites, other people's contacts, export and delete. Claude lists the exact tabs and switches for Brandon to OK | Claude, Brandon OKs |
 | B3 | Apply it in GHL (Settings > Team > each user), including calendar access to their own calendar only | Claude |
 | B4 | SaaSSuite: confirm which app this is and its user roles, then apply the same limits | Brandon + Claude |
 | B5 | WAVV: Juan Carlos is Manager (team settings access); move back to Agent if his dialer still works | Brandon + Claude |
