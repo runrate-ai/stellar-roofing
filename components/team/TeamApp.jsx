@@ -279,7 +279,7 @@ function MonthView({ report, month, onOpenWeek }) {
             {people.length > 1 && <tfoot><tr className="border-t-2 border-slate-300 font-bold text-primary"><td className="py-2 pr-3">Total</td><td className="pr-3 text-right tabular-nums">{sum('daysWorked')}</td><td className="pr-3 text-right tabular-nums">{hrs(sum('totalSeconds'))}</td><td /><td className="text-right tabular-nums">{total === null ? '' : `$${total.toFixed(2)}`}</td></tr></tfoot>}
           </table>
         </div>}
-        <p className="mt-3 text-xs text-text-muted">Pay = hourly rate × paid hours. Paid hours are the clocked hours, or the hours set by hand for a day.</p>
+        <p className="mt-3 text-xs text-text-muted">Pay = hourly rate × paid hours. Paid hours are each day&apos;s clocked hours rounded to the nearest quarter hour, or the hours set by hand for a day.</p>
       </Card>
 
       <Card title="Calendar">
@@ -326,6 +326,52 @@ function MonthView({ report, month, onOpenWeek }) {
           })}
         </div>
       </Card>
+    </>
+  );
+}
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const shortDay = (ymd) => formatDay(ymd).replace(/^\w+, /, '');
+const dollars = (n) => (n === null || n === undefined ? 'No rate set' : `$${n.toFixed(2)}`);
+
+// Nate's screen: what each caller is owed and when, in big plain numbers.
+function PayView({ report, onOpenWeek }) {
+  const people = report.people;
+  const due = people.filter((p) => p.next && p.next.pay !== null);
+  const total = due.reduce((n, p) => n + p.next.pay, 0);
+  return (
+    <>
+      {due.length > 1 && <p className="text-sm text-text-muted">Owed on the next paydays: <span className="text-lg font-bold tabular-nums text-primary">{dollars(total)}</span></p>}
+      {!people.length && <Card><p className="text-sm text-text-muted">No active callers yet.</p></Card>}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {people.map((p) => {
+          if (!p.next) return <Card key={p.id} title={p.name}><p className="text-sm text-text-muted">No payday set. Pick one under People and logins (Week or Month view).</p></Card>;
+          const n = p.next;
+          const isToday = n.payday === report.today;
+          return (
+            <Card key={p.id} title={p.name}>
+              <p className="text-sm font-semibold text-text-muted">{isToday ? 'Pay today' : 'Next payday'}: <span className="text-text-dark">{WEEKDAYS[p.payDay]}, {shortDay(n.payday)}</span></p>
+              <p className="mt-1 text-4xl font-bold tabular-nums text-primary">{dollars(n.pay)}</p>
+              <p className="mt-1 text-sm text-text-muted">{hrs(n.seconds)} hours × {p.hourlyRate === null ? 'no rate' : `$${p.hourlyRate.toFixed(2)}/hr`}, for {shortDay(n.monday)} to {shortDay(n.sunday)}</p>
+              {!n.finished && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">This week isn&apos;t over yet, so this amount can still go up.</p>}
+              <ul className="mt-3 divide-y divide-slate-100 text-sm">
+                {n.days.map((d) => (
+                  <li key={d.day} className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-text-dark">{formatDay(d.day)}{d.open && <span className="ml-1.5 text-xs text-emerald-700">working now</span>}{d.setByHand && <span title="Set by hand" className="ml-1 text-amber-600">*</span>}</span>
+                    <span className="tabular-nums text-text-muted"><span className="mr-2 text-xs">{formatHours(d.seconds)}</span>{hrs(d.seconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{d.pay === null ? '' : `$${d.pay.toFixed(2)}`}</span></span>
+                  </li>
+                ))}
+                {!n.days.length && <li className="py-1.5 text-text-muted">No hours yet this week.</li>}
+              </ul>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-text-muted">
+                <span>Last payday {shortDay(p.previous.payday)}: {dollars(p.previous.pay)} for {hrs(p.previous.seconds)} hrs ({shortDay(p.previous.monday)} to {shortDay(p.previous.sunday)})</span>
+                <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onOpenWeek(n.monday)}>See or fix this week</button>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+      <p className="text-xs text-text-muted">Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Each payday pays the Monday to Sunday week before it. * = hours set by hand.</p>
     </>
   );
 }
@@ -438,7 +484,7 @@ function PaidEditor({ editor, onClose, onSaved }) {
     <div role="dialog" aria-modal="true" aria-label="Set paid hours" className="fixed inset-0 z-50 flex items-center justify-center bg-primary/50 p-4">
       <form onSubmit={(e) => { e.preventDefault(); send(f.hours); }} className="max-h-full w-full max-w-md space-y-3 overflow-auto rounded-xl bg-white p-5">
         <h2 className="text-lg font-bold text-primary">Paid hours: {f.name}, {formatDay(f.day)}</h2>
-        <p className="text-sm text-text-muted">Clocked: {formatHours(f.clockedSeconds)}. Working from calls: {formatHours(f.activeSeconds)}. The hours you enter are paid instead of the clocked hours. Clock times stay as they are.</p>
+        <p className="text-sm text-text-muted">Clocked: {formatHours(f.clockedSeconds)}. Working from calls: {formatHours(f.activeSeconds)}. The hours you enter are paid instead of the clocked hours. Use quarter hours (6, 6.25, 6.5, 6.75). Clock times stay as they are.</p>
         <ErrorText>{error}</ErrorText>
         <Field label="Paid hours for the day"><input className={input} type="number" min="0" max="24" step="0.25" required autoFocus value={f.hours} onChange={(e) => setF((v) => ({ ...v, hours: e.target.value }))} /></Field>
         <Field label="Reason"><input className={input} required maxLength={300} value={f.reason} onChange={(e) => setF((v) => ({ ...v, reason: e.target.value }))} /></Field>
@@ -539,6 +585,7 @@ function TeamSetup({ me, users, presets, reload, onActed, resetRequests = [] }) 
             <span><span className="font-semibold">{u.name}</span> <span className="text-text-muted">@{u.username}, {u.is_owner ? 'owner (admin)' : u.role === 'admin' ? 'admin' : 'caller'}{u.active ? '' : ', off'}</span>{u.is_owner && <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-900">Owner</span>}<span className="block text-xs text-text-muted">Days before the start date stay off their timesheet.</span></span>
             <span className="flex flex-wrap items-center gap-2">
               <label className="flex items-center gap-1 text-text-muted">Start<input aria-label={`${u.name} start date`} className="rounded border border-slate-300 px-2 py-1" type="date" max={centralDay()} defaultValue={u.start_date || ''} onChange={(e) => { if (e.target.value !== (u.start_date || '')) run({ action: 'set-start', userId: u.id, startDate: e.target.value }); }} /></label>
+              {u.role === 'caller' && <label className="flex items-center gap-1 text-text-muted">Paid<select aria-label={`${u.name} payday`} className="rounded border border-slate-300 bg-white px-2 py-1.5" defaultValue={u.payDay ?? ''} onChange={(e) => run({ action: 'set-pay-day', userId: u.id, payDay: e.target.value })}><option value="">No payday</option>{WEEKDAYS.map((d, i) => <option key={d} value={i}>{d}s</option>)}</select></label>}
               <label className="flex items-center gap-1 text-text-muted">$/hr<input aria-label={`${u.name} hourly rate`} className="w-20 rounded border border-slate-300 px-2 py-1.5" type="number" min="0" step="0.01" defaultValue={u.hourly_rate ?? ''} onBlur={(e) => { if (e.target.value !== String(u.hourly_rate ?? '')) run({ action: 'set-rate', userId: u.id, hourlyRate: e.target.value }); }} /></label>
               {u.role === 'caller' && u.active && <button type="button" className={quietBtn} onClick={async () => { setError(''); try { await api('/api/team/admin', { action: 'act-as', userId: u.id }); await onActed(); } catch (err) { setError(err.message); } }}>Act as {u.name.split(' ')[0]}</button>}
               {u.role === 'admin' && u.active && !u.is_owner && (me.isOwner || !users.some((x) => x.is_owner)) && <button type="button" className={quietBtn} onClick={() => { if (window.confirm(`Make ${u.name} the owner? Only the owner can change this afterward.`)) run({ action: 'set-owner', userId: u.id }); }}>Make owner</button>}
@@ -563,7 +610,7 @@ function TeamSetup({ me, users, presets, reload, onActed, resetRequests = [] }) 
 }
 
 function AdminView({ me, onLogout, week, onWeek, onActed }) {
-  const [view, setViewState] = useState(() => saved('team-view', 'week'));
+  const [view, setViewState] = useState(() => saved('team-view', 'pay'));
   const [month, setMonth] = useState(thisMonth);
   const [onlyWorked, setOnlyWorkedState] = useState(() => saved('team-only-worked', true));
   const setView = (v) => { setViewState(v); remember('team-view', v); };
@@ -579,14 +626,14 @@ function AdminView({ me, onLogout, week, onWeek, onActed }) {
     const id = latest.current + 1;
     latest.current = id;
     // Hours and saved calls show right away; new calls fill in behind them.
-    const query = view === 'month' ? `month=${month}` : `week=${week}`;
+    const query = view === 'pay' ? 'view=pay' : view === 'month' ? `month=${month}` : `week=${week}`;
     try {
       const fast = await api(`/api/team/admin?${query}`);
       if (id !== latest.current) return;
       setData(fast); setError('');
     } catch (err) { if (id === latest.current) setError(err.message); return; }
     // The month view shows hours only, which never wait on call records.
-    if (view === 'month') { setUpdating(false); return; }
+    if (view !== 'week') { setUpdating(false); return; }
     setUpdating(true);
     api(`/api/team/admin?week=${week}&refresh=1`)
       .then((fresh) => { if (id === latest.current) setData(fresh); })
@@ -627,7 +674,7 @@ function AdminView({ me, onLogout, week, onWeek, onActed }) {
         <div className="flex flex-wrap items-center gap-3">
           <div><h1 className="text-xl font-bold text-primary">Timesheets</h1><p className="text-xs text-text-muted">All times are Central (Nashville).</p></div>
           <div role="group" aria-label="View" className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-sm">
-            {[['week', 'Week'], ['month', 'Month']].map(([k, l]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)} className={`rounded-md px-3 py-1.5 font-semibold ${view === k ? 'bg-primary text-white' : 'text-text-muted hover:text-primary'}`}>{l}</button>)}
+            {[['pay', 'Pay'], ['week', 'Week'], ['month', 'Month']].map(([k, l]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)} className={`rounded-md px-3 py-1.5 font-semibold ${view === k ? 'bg-primary text-white' : 'text-text-muted hover:text-primary'}`}>{l}</button>)}
           </div>
         </div>
         {view === 'week'
@@ -638,17 +685,19 @@ function AdminView({ me, onLogout, week, onWeek, onActed }) {
               <a className={quietBtn} href={`/api/team/export?week=${week}`}><Download className="h-4 w-4" aria-hidden /> CSV</a>
             </span>
           </WeekNav>
-          : <MonthNav month={month} onMonth={setMonth}>
+          : view === 'pay' ? null : <MonthNav month={month} onMonth={setMonth}>
             <a className={quietBtn} href={`/api/team/export?month=${month}`}><Download className="h-4 w-4" aria-hidden /> Payroll CSV</a>
           </MonthNav>}
       </div>
       <ErrorText>{error}</ErrorText>
-      {!data && !error && <p className="text-sm text-text-muted">Loading the {view}...</p>}
+      {!data && !error && <p className="text-sm text-text-muted">{view === 'pay' ? 'Loading pay...' : `Loading the ${view}...`}</p>}
+      {data && view === 'pay' && data.report.today && <PayView report={data.report} onOpenWeek={openWeek} />}
+      {data && view === 'pay' && data.requests.length > 0 && <p className="text-sm text-amber-800">{data.requests.length} open fix request{data.requests.length > 1 ? 's' : ''}. Switch to Week to see {data.requests.length > 1 ? 'them' : 'it'}.</p>}
       {data && view === 'month' && data.report.mondays && <MonthView report={data.report} month={month} onOpenWeek={openWeek} />}
       {data && data.resetRequests?.length > 0 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{data.resetRequests.map((r) => r.name.split(' ')[0]).join(', ')} asked for a new password. See Password help under People and logins.</p>}
       {data && view === 'month' && data.requests.length > 0 && <p className="text-sm text-amber-800">{data.requests.length} open fix request{data.requests.length > 1 ? 's' : ''}. Switch to Week to see {data.requests.length > 1 ? 'them' : 'it'}.</p>}
       {data && view === 'month' && <TeamSetup me={me} users={data.users} presets={data.presets} reload={load} onActed={onActed} resetRequests={data.resetRequests} />}
-      {data && view === 'week' && !data.report.mondays && <>
+      {data && view === 'week' && !data.report.mondays && !data.report.today && <>
         <p role="status" className="text-xs text-text-muted">{updating ? 'Updating calls...' : data.report.callsUpdatedAt ? `Calls updated ${formatTime(data.report.callsUpdatedAt)} Central` : ''}</p>
         {!updating && !data.report.callsConnected && <ErrorText>Call records could not be loaded right now. Hours are still correct.</ErrorText>}
         {!updating && data.report.callsConnected && !data.report.ghlConnected && <ErrorText>GHL call records could not be loaded, so GHL dialer calls may be missing. Hours are still correct.</ErrorText>}

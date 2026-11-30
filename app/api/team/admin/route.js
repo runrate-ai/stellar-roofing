@@ -1,6 +1,6 @@
 import { q } from '../../../../lib/team/db';
 import { currentUser, endAllSessions, failure, hashPassword, json, logAdminAction, sameOrigin, startActing, temporaryPassword } from '../../../../lib/team/auth';
-import { monthReport, saveShift, setDayHours, setStartDate, weekReport } from '../../../../lib/team/store';
+import { monthReport, payDayOf, payReport, saveShift, setDayHours, setStartDate, weekReport } from '../../../../lib/team/store';
 import { centralDay, fromCentralInput, mondayOf, validDay } from '../../../../lib/team/time';
 import { CALLER_PRESETS } from '../../../../lib/team/callers';
 
@@ -28,13 +28,15 @@ export async function GET(request) {
     const asked = params.get('week');
     const month = params.get('month');
     const refresh = params.get('refresh') === '1';
-    const report = /^\d{4}-(0[1-9]|1[0-2])$/.test(month || '')
+    const report = params.get('view') === 'pay'
+      ? await payReport()
+      : /^\d{4}-(0[1-9]|1[0-2])$/.test(month || '')
       ? await monthReport(month, { refresh })
       : await weekReport(validDay(asked) ? mondayOf(asked) : mondayOf(centralDay()), null, { refresh });
-    const users = await q(`SELECT id, name, username, role, active, is_owner, hourly_rate, start_date::text AS start_date FROM team_users ORDER BY active DESC, is_owner DESC, role, name`);
+    const users = await q(`SELECT id, name, username, role, active, is_owner, hourly_rate, pay_day, ghl_user_id, start_date::text AS start_date FROM team_users ORDER BY active DESC, is_owner DESC, role, name`);
     const requests = await q(`SELECT r.id, r.work_day::text AS day, r.note, u.name FROM team_fix_requests r JOIN team_users u ON u.id=r.user_id WHERE r.status='open' ORDER BY r.created_at`);
     const resetRequests = await q(`SELECT r.id, r.user_id, r.created_at, u.name FROM team_reset_requests r JOIN team_users u ON u.id=r.user_id WHERE r.status='open' ORDER BY r.created_at`);
-    return json({ report, users, requests, resetRequests, presets: CALLER_PRESETS.map(({ key, name, username }) => ({ key, name, username })) });
+    return json({ report, users: users.map(({ ghl_user_id: _g, ...u }) => ({ ...u, payDay: payDayOf({ ...u, ghl_user_id: _g }) })), requests, resetRequests, presets: CALLER_PRESETS.map(({ key, name, username }) => ({ key, name, username })) });
   } catch (err) {
     return failure(err);
   }
@@ -134,6 +136,15 @@ export async function POST(request) {
       return json(result, result.error ? 400 : 200);
     }
 
+    if (b.action === 'set-pay-day' && UUID.test(b.userId || '')) {
+      const payDay = b.payDay === '' || b.payDay == null ? null : Number(b.payDay);
+      if (payDay !== null && !(Number.isInteger(payDay) && payDay >= 0 && payDay <= 6)) return json({ error: 'Pick a payday.' }, 400);
+      const rows = await q('UPDATE team_users SET pay_day=$1 WHERE id=$2 RETURNING id', [payDay, b.userId]);
+      if (!rows[0]) return json({ error: 'Person not found.' }, 404);
+      await logAdminAction(user.id, b.userId, 'set-pay-day', payDay === null ? 'cleared' : String(payDay));
+      return json({ ok: true });
+    }
+
     if (b.action === 'set-start' && UUID.test(b.userId || '')) {
       if (b.startDate && (!validDay(b.startDate) || b.startDate > centralDay())) return json({ error: 'Pick a start date up to today.' }, 400);
       const result = await setStartDate({ userId: b.userId, startDate: b.startDate || null, editorId: user.id });
@@ -147,6 +158,7 @@ export async function POST(request) {
       const cleared = b.hours === '' || b.hours == null;
       const hours = Number(b.hours);
       if (!cleared && (!Number.isFinite(hours) || hours < 0 || hours > 24)) return json({ error: 'Enter hours between 0 and 24.' }, 400);
+      if (!cleared && Math.abs(hours * 4 - Math.round(hours * 4)) > 1e-6) return json({ error: 'Use quarter hours, like 6, 6.25, 6.5 or 6.75.' }, 400);
       const target = await q('SELECT id FROM team_users WHERE id=$1', [b.userId]);
       if (!target[0]) return json({ error: 'Person not found.' }, 404);
       return json(await setDayHours({ userId: b.userId, day: b.day, seconds: cleared ? null : Math.round(hours * 3600), reason, editorId: user.id }));
