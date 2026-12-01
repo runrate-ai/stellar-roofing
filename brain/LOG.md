@@ -290,3 +290,7 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - Deleted the 7 +52 duplicate contacts at Brandon's instruction (checked first; each now returns not found).
 - Appointments sheet columns reordered (contact first, caller last) and workflow 3.5 re-mapped/tested; Krystle's board 'mark hot' rule off and hot labels cleared; Krystle's Nov 30 duplicate booking cancelled (no notification). TODO 'Callers and bookings' added.
 - Emailed WAVV rep Sage Bearnson (sage.bearnson@wavv.com, current rep; Katie Furstenau was the January AE) from Brandon's Gmail at his OK, asking for a training session (recording, roles/permissions, boards/numbers/callbacks, booking into GHL, STIR/SHAKEN ZIP 37072). Waiting on her reply.
+
+## 2026-12-01
+- Caller appointments sheet: 'Booked by' came from the contact owner, so Juan's booking of a Krystle-owned contact said Krystle. Row fixed; workflow 3.5 now branches on which calendar trigger fired and writes the caller's name as text. Saved, still published, not yet seen on a real booking.
+- Flagged one Antioch household booked twice (Krystle Dec 1, Juan Dec 2).
