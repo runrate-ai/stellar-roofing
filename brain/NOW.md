@@ -132,6 +132,8 @@ Brandon starts **short, separate sessions per task**; say "wrap up" before closi
 
 ## What Claude does next
 
+- **Call health check 2026-12-01 (WAVV, Nov 30 + Dec 1):** STIR/SHAKEN now shows Approved (Brandon, 2026-12-01). Juan's original 6 numbers have 22-30% of calls rejected (newer 4: 10-16%), about 290 dials per number per day; 87% of humans who answer Juan hang up under 15 s (3-line pause). Krystle's numbers went from ~1% to 4-21% rejected in one day. Advice given: Free Caller Registry, rest the 6 worst numbers, under ~100 dials/number/day, 2 lines, speak at once, voicemail on second try only. Recheck in a week. Offered a Recordings page on the timesheet (not built).
+
 - **WAVV training:** email sent to Sage Bearnson 2026-11-30 asking for a session (recording, permissions, boards, booking, STIR/SHAKEN ZIP). Check for her reply / booking link.
 - **Due Wed 2026-12-02 (Brandon's 48-hour list, TODO.md top section):** (A) automated follow-ups for the callers' bookings, (B) caller permissions in GHL, SaaSSuite and WAVV. Start by asking Brandon the A1/B2 choices and what SaaSSuite is.
 - **Meta check around Dec 5-8:** Round 2 (`52560516198901`, started early 2026-11-30 9:21 AM CT at Brandon's request; budget **$60/day**, Brandon: "Keep $60"; with Custom Estimate $80 that is $140/day, ~$4,250/mo) and Custom Estimate ($80/day): leads in GHL, cost per lead, bookings; Wave 1 is paused. No edits through Cyber Monday.
