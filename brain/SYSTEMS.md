@@ -97,3 +97,5 @@ The project sits on the iCloud-synced Desktop, and macOS offloads its files. Sym
 - WAVV MCP: `https://app.wavv.com/api/v3/mcp`, in this project local Claude config, signed in as Brandon (Owner) and checked 2026-11-23 with read-only calls. Keep it read-only unless Brandon asks. WAVV reports this login's time zone as America/New_York, so pass America/Chicago on reports.
 
 | Meta instant forms (2026-12-03) | **Form 10 = `3284193925099228` (created Dec 3; all live lead ads use it since Dec 3)**, Form 9 = `4486978264952769` (created Nov 12), Form 8 = `1622854836256765`, Form 7 = `3235082000035276`. The Meta Ads API hides the form id in creatives; read it from Business Suite > Instant forms. |
+
+| Nate cell (2026-12-03) | (629) 277-4249 is Nate's cell (Brandon). Internal lead texts (workflow 1.1 "Lead info sms to Nate") go there on purpose; it is not a public number (public Nashville number is (629) 356-4290). |
