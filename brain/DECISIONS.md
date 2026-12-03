@@ -72,3 +72,5 @@ Callers are paid hourly rate x paid hours (currently $7/hr), no overtime, no gro
 
 ## 2026-11-27: Nate owns the timesheet
 Nate Sneed is the timesheet Owner; Brandon is an admin with the same everyday access and manages it. Other admins cannot remove the owner's admin access or turn the owner off; only the owner hands ownership on.
+
+- **2026-12-03: Keep all Meta lead campaigns running (~$240/day: Christmas TV $100, Custom Estimate $80, Round 2 $60).** Brandon: "Keep all running", after hearing it is over the ~$4,000/mo budget from Nov 27. Do not re-suggest pausing on budget grounds alone; judge by real leads/bookings.
