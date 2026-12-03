@@ -294,3 +294,7 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 ## 2026-12-01
 - Caller appointments sheet: 'Booked by' came from the contact owner, so Juan's booking of a Krystle-owned contact said Krystle. Row fixed; workflow 3.5 now branches on which calendar trigger fired and writes the caller's name as text. Saved, still published, not yet seen on a real booking.
 - Flagged one Antioch household booked twice (Krystle Dec 1, Juan Dec 2).
+
+## 2026-12-03
+- Christmas offer creative: light-edited IMG_1539/1541/1543 (Nate + Santa) with a drawn 55" 4K TV box graphic; 20 image concepts in 3 sizes; ad copy. Offer: free inspection + $1,000 off + free 55" Samsung 4K TV, ends Dec 31. No Puppy Promise (Brandon). Nothing uploaded.
+- Juan's Nov 30/Dec 1 timesheet fixed (overnight shift, lunch, 8 AM start); Brandon's timesheet password reset by a script he ran himself.
