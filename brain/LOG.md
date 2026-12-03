@@ -299,3 +299,4 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - Christmas offer creative: light-edited IMG_1539/1541/1543 (Nate + Santa) with a drawn 55" 4K TV box graphic; 20 image concepts in 3 sizes; ad copy. Offer: free inspection + $1,000 off + free 55" Samsung 4K TV, ends Dec 31. No Puppy Promise (Brandon). Nothing uploaded.
 - Juan's Nov 30/Dec 1 timesheet fixed (overnight shift, lunch, 8 AM start); Brandon's timesheet password reset by a script he ran himself.
 - Christmas TV campaign built and published live on Meta at Brandon's request: 1 campaign ($100/day), 1 ad set (Nashville 50 mi, 25+), 23 ads (3 videos + 20 images) on Form 9; all in review. Ad copy uploaded to Google Docs (Obsidian not working for Brandon).
+- Switched all 27 live lead ads (23 Christmas + 4 Nate) to Form 10; mapped Form 10 fields in GHL; added Form 10 to workflow 1.1's trigger and the city to Nate's lead text.
