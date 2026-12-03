@@ -95,3 +95,5 @@ The project sits on the iCloud-synced Desktop, and macOS offloads its files. Sym
 - Database: Neon `stellar-team`, Free plan, via Vercel (`DATABASE_URL`).
 - Vercel production env names: `WAVV_API_KEY`, `TEAM_GHL_TOKEN`, `TEAM_SETUP_CODE`. WAVV API docs: https://docs.wavv.com/
 - WAVV MCP: `https://app.wavv.com/api/v3/mcp`, in this project local Claude config, signed in as Brandon (Owner) and checked 2026-11-23 with read-only calls. Keep it read-only unless Brandon asks. WAVV reports this login's time zone as America/New_York, so pass America/Chicago on reports.
+
+| Meta instant forms (2026-12-03) | Form 9 = `4486978264952769` (created Nov 12; used by the Christmas TV campaign `52561706406901`), Form 8 = `1622854836256765`, Form 7 = `3235082000035276`. The Meta Ads API hides the form id in creatives; read it from Business Suite > Instant forms. |
