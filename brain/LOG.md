@@ -304,3 +304,4 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - 2026-12-04: Built and published awareness campaign 52561944267901: 5 Nate videos, one ad set each, $275 lifetime each (~$10/day) to Jan 1, Nashville 30 mi, Reach. Brandon had set Christmas to $150/day and killed the Nov 12 lead campaign himself.
 - 2026-12-04: Created retargeting audiences: video engaged viewers 90d (66 videos), FB Page engagers 60d, Form 10 opened / opened-not-submitted / submitted 90d. IG engagers blocked (no access to Stellar IG for audiences).
 - 2026-12-04: Added FB Leads stage 'Christmas Offer Sent (Dec 4 text)' and published workflow 4.1 (tag xmas offer text -> stage + SMS). Texted the Christmas TV offer to 53 FB leads at Brandon's go: 49 delivered, 1 undelivered, 3 skipped (prior STOP).
+- 2026-12-04: Added the Christmas offer FAQ to the GHL knowledge base 'Stellar Roofing' (test retrieval: strong match). Remove after Dec 31.
