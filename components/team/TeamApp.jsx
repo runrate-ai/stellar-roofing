@@ -336,27 +336,53 @@ const dollars = (n) => (n === null || n === undefined ? 'No rate set' : `$${n.to
 
 const paidWhen = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
-function MarkPaid({ person, reload }) {
-  const n = person.next;
+function MarkPaid({ person, week, reload }) {
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { if (!confirm) return undefined; const t = setTimeout(() => setConfirm(false), 6000); return () => clearTimeout(t); }, [confirm]);
-  if (!n.seconds) return null;
+  if (!week.seconds) return null;
   const go = async () => {
     if (!confirm) { setConfirm(true); return; }
     setConfirm(false); setBusy(true); setError('');
-    try { await api('/api/team/admin', { action: 'mark-paid', userId: person.id, payday: n.payday }); await reload(); } catch (err) { setError(err.message); }
+    try { await api('/api/team/admin', { action: 'mark-paid', userId: person.id, payday: week.payday }); await reload(); } catch (err) { setError(err.message); }
     setBusy(false);
   };
   return (
     <div className="mt-3">
       <button type="button" disabled={busy} onClick={go} className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-4 font-semibold text-white disabled:opacity-50 ${confirm ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-star hover:bg-star-dark'}`}>
-        <Check className="h-4 w-4" aria-hidden />{busy ? 'Saving...' : confirm ? `Tap again: I paid ${person.name.split(' ')[0]} ${dollars(n.pay)}` : `Mark ${dollars(n.pay)} as paid`}
+        <Check className="h-4 w-4" aria-hidden />{busy ? 'Saving...' : confirm ? `Tap again: I paid ${person.name.split(' ')[0]} ${dollars(week.pay)} for this week` : `Mark this week paid (${dollars(week.pay)})`}
       </button>
-      {n.days.some((d) => d.open) && <p className="mt-1 text-xs text-text-muted">They&apos;re still clocked in. Hours added after you mark it paid will show as still owed.</p>}
+      {week.days.some((d) => d.open) && <p className="mt-1 text-xs text-text-muted">They&apos;re still clocked in. Hours added after you mark it paid will show as still owed.</p>}
       <ErrorText>{error}</ErrorText>
     </div>
+  );
+}
+
+function PayWeek({ person, week, today, reload }) {
+  const rate = person.hourlyRate === null ? 'no rate' : `$${person.hourlyRate.toFixed(2)}/hr`;
+  return (
+    <section className={`mt-4 rounded-xl border p-4 ${week.current ? 'border-star/40 bg-white' : 'border-amber-300 bg-amber-50/40'}`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-sm font-bold text-text-dark">Work week {shortDay(week.from)} to {shortDay(week.to)}</h3>
+        <span className="text-xs font-semibold text-text-muted">{week.payday === today ? 'Payday today' : week.finished ? `Payday was ${WEEKDAYS[person.payDay]}, ${shortDay(week.payday)}` : `Payday ${WEEKDAYS[person.payDay]}, ${shortDay(week.payday)}`}</span>
+      </div>
+      <p className="mt-1 text-2xl font-bold tabular-nums text-primary">{dollars(week.pay)}</p>
+      {week.seconds > 0 && <p className="text-xs text-text-muted">{hrs(week.seconds)} hours × {rate}, not yet marked paid</p>}
+      {week.paid && <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-900">Paid {dollars(week.paid.amount)} for this week, marked {paidWhen(week.paid.paidAt)}{week.paid.paidBy ? ` by ${week.paid.paidBy}` : ''}.{week.seconds ? ' The amount above came in after that.' : ''}</p>}
+      {!week.finished && week.seconds > 0 && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">This week isn&apos;t over yet, so this amount can still go up.</p>}
+      <ul className="mt-2 divide-y divide-slate-100 text-sm">
+        {week.days.map((d) => (
+          <li key={d.day} className="flex items-center justify-between gap-2 py-1.5">
+            <span className="text-text-dark">{formatDay(d.day)}{d.open && <span className="ml-1.5 text-xs text-emerald-700">working now</span>}{d.setByHand && <span title="Set by hand" className="ml-1 text-amber-600">*</span>}</span>
+            <span className="tabular-nums text-text-muted"><span className="mr-2 text-xs">{formatHours(d.seconds)}</span>{hrs(d.seconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{d.pay === null ? '' : `$${d.pay.toFixed(2)}`}</span></span>
+          </li>
+        ))}
+        {week.extraSeconds > 0 && <li className="flex items-center justify-between gap-2 py-1.5"><span className="text-amber-800">Hours added after an earlier payment</span><span className="tabular-nums text-text-muted">{hrs(week.extraSeconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{dollars(week.extraPay)}</span></span></li>}
+        {!week.days.length && !week.extraSeconds && <li className="py-1.5 text-text-muted">{week.paid ? 'Nothing else owed for this week.' : 'No hours yet this week.'}</li>}
+      </ul>
+      <MarkPaid person={person} week={week} reload={reload} />
+    </section>
   );
 }
 
@@ -395,7 +421,7 @@ function PayHistory({ person, reload }) {
   );
 }
 
-// Nate's screen: what each caller is owed and when, in big plain numbers.
+// Nate's screen: what each caller is owed, one section per work week.
 function PayView({ report, onOpenWeek, reload }) {
   const people = report.people;
   const due = people.filter((p) => p.next && p.next.pay !== null);
@@ -404,40 +430,26 @@ function PayView({ report, onOpenWeek, reload }) {
     <>
       {due.length > 1 && <p className="text-sm text-text-muted">Owed now (not yet marked paid): <span className="text-lg font-bold tabular-nums text-primary">{dollars(total)}</span></p>}
       {!people.length && <Card><p className="text-sm text-text-muted">No active callers yet.</p></Card>}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         {people.map((p) => {
           if (!p.next) return <Card key={p.id} title={p.name}><p className="text-sm text-text-muted">No payday set. Pick one under People and logins (Week or Month view).</p><PayHistory person={p} reload={reload} /></Card>;
-          const n = p.next;
-          const isToday = n.payday === report.today;
+          const older = p.weeks.filter((w) => !w.current);
           return (
             <Card key={p.id} title={p.name}>
-              <p className="text-sm font-semibold text-text-muted">{isToday ? 'Pay today' : 'Next payday'}: <span className="text-text-dark">{WEEKDAYS[p.payDay]}, {shortDay(n.payday)}</span></p>
-              <p className="mt-1 text-4xl font-bold tabular-nums text-primary">{dollars(n.pay)}</p>
-              {n.seconds > 0 && <p className="mt-1 text-sm text-text-muted">{hrs(n.seconds)} hours × {p.hourlyRate === null ? 'no rate' : `$${p.hourlyRate.toFixed(2)}/hr`}, not yet paid, {formatDay(n.from)} to {formatDay(n.to)}</p>}
-              {n.paid && <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">Paid {dollars(n.paid.amount)} for this payday, marked {paidWhen(n.paid.paidAt)}{n.paid.paidBy ? ` by ${n.paid.paidBy}` : ''}.{n.seconds ? ' The amount above came in after that.' : ''}</p>}
-              {n.earlier && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Includes days from before this pay week that were never marked paid.</p>}
-              {!n.finished && n.seconds > 0 && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">This pay week isn&apos;t over yet, so this amount can still go up.</p>}
-              <ul className="mt-3 divide-y divide-slate-100 text-sm">
-                {n.days.map((d) => (
-                  <li key={d.day} className="flex items-center justify-between gap-2 py-1.5">
-                    <span className="text-text-dark">{formatDay(d.day)}{d.open && <span className="ml-1.5 text-xs text-emerald-700">working now</span>}{d.setByHand && <span title="Set by hand" className="ml-1 text-amber-600">*</span>}</span>
-                    <span className="tabular-nums text-text-muted"><span className="mr-2 text-xs">{formatHours(d.seconds)}</span>{hrs(d.seconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{d.pay === null ? '' : `$${d.pay.toFixed(2)}`}</span></span>
-                  </li>
-                ))}
-                {n.extraSeconds > 0 && <li className="flex items-center justify-between gap-2 py-1.5"><span className="text-amber-800">Hours added after an earlier payment</span><span className="tabular-nums text-text-muted">{hrs(n.extraSeconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{dollars(n.extraPay)}</span></span></li>}
-                {!n.days.length && !n.extraSeconds && <li className="py-1.5 text-text-muted">Nothing owed right now.</li>}
-              </ul>
-              <MarkPaid person={p} reload={reload} />
+              <p className="text-sm font-semibold text-text-muted">Owed in all</p>
+              <p className="mt-1 text-4xl font-bold tabular-nums text-primary">{dollars(p.next.pay)}</p>
+              {older.length > 0 && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{older.length === 1 ? '1 earlier week is' : `${older.length} earlier weeks are`} not marked paid yet. If you already paid it, tap Mark this week paid on that week.</p>}
+              {p.weeks.map((w) => <PayWeek key={w.payday} person={p} week={w} today={report.today} reload={reload} />)}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-text-muted">
-                <span>{p.lastPayment ? `Last paid ${paidWhen(p.lastPayment.paidAt)}: ${dollars(p.lastPayment.amount)} for ${hrs(p.lastPayment.seconds)} hrs (${shortDay(p.lastPayment.from)} to ${shortDay(p.lastPayment.to)})` : 'No payments recorded yet.'}</span>
-                <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onOpenWeek(mondayOf(n.to))}>See or fix these days</button>
+                <span>{p.lastPayment ? `Last marked paid ${paidWhen(p.lastPayment.paidAt)}: ${dollars(p.lastPayment.amount)} for ${hrs(p.lastPayment.seconds)} hrs (${shortDay(p.lastPayment.from)} to ${shortDay(p.lastPayment.to)})` : 'No payments recorded yet.'}</span>
+                <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onOpenWeek(mondayOf(p.next.payday))}>See or fix these days</button>
               </div>
               <PayHistory person={p} reload={reload} />
             </Card>
           );
         })}
       </div>
-      <p className="text-xs text-text-muted">Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Each payday pays the days worked through that payday that aren&apos;t marked paid yet (both callers: Sunday to Saturday, paid Saturday). Tap Mark as paid after you pay; it saves the amount in the pay history. * = hours set by hand.</p>
+      <p className="text-xs text-text-muted">Work weeks run Monday to Saturday and are paid Saturday. Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Tap Mark this week paid after you pay; it saves the amount in the pay history, and Undo puts it back. * = hours set by hand.</p>
     </>
   );
 }
