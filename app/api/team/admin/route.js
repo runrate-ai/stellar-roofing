@@ -1,6 +1,6 @@
 import { q } from '../../../../lib/team/db';
 import { currentUser, endAllSessions, failure, hashPassword, json, logAdminAction, sameOrigin, startActing, temporaryPassword } from '../../../../lib/team/auth';
-import { monthReport, payDayOf, payReport, saveShift, setDayHours, setStartDate, weekReport } from '../../../../lib/team/store';
+import { markPaid, monthReport, payDayOf, payReport, undoPayment, saveShift, setDayHours, setStartDate, weekReport } from '../../../../lib/team/store';
 import { centralDay, fromCentralInput, mondayOf, validDay } from '../../../../lib/team/time';
 import { CALLER_PRESETS } from '../../../../lib/team/callers';
 
@@ -143,6 +143,21 @@ export async function POST(request) {
       if (!rows[0]) return json({ error: 'Person not found.' }, 404);
       await logAdminAction(user.id, b.userId, 'set-pay-day', payDay === null ? 'cleared' : String(payDay));
       return json({ ok: true });
+    }
+
+    if (b.action === 'mark-paid' && UUID.test(b.userId || '')) {
+      if (!validDay(b.payday)) return json({ error: 'Pick a payday.' }, 400);
+      const target = await q(`SELECT id FROM team_users WHERE id=$1 AND role='caller'`, [b.userId]);
+      if (!target[0]) return json({ error: 'Person not found.' }, 404);
+      const result = await markPaid({ userId: b.userId, payday: b.payday, note: b.note, editorId: user.id });
+      if (result.ok) await logAdminAction(user.id, b.userId, 'mark-paid', `${result.from} to ${result.to}: ${result.amount ?? 'no rate'} (${result.seconds}s)`);
+      return json(result, result.error ? 400 : 200);
+    }
+
+    if (b.action === 'undo-payment' && UUID.test(b.paymentId || '')) {
+      const result = await undoPayment({ paymentId: b.paymentId, editorId: user.id });
+      if (result.ok) await logAdminAction(user.id, result.userId, 'undo-payment', b.paymentId);
+      return json(result, result.error ? 404 : 200);
     }
 
     if (b.action === 'set-start' && UUID.test(b.userId || '')) {

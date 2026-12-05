@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight, Coffee, Download, LogOut, Pencil, Phone, Play, Plus, Square, Star, Utensils } from 'lucide-react';
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Coffee, Download, LogOut, Pencil, Phone, Play, Plus, Square, Star, Utensils } from 'lucide-react';
 import { addDays, centralDay, formatDay, formatHours, formatTime, mondayOf, toCentralInput } from '../../lib/team/time';
 
 async function api(path, body) {
@@ -334,26 +334,89 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 const shortDay = (ymd) => formatDay(ymd).replace(/^\w+, /, '');
 const dollars = (n) => (n === null || n === undefined ? 'No rate set' : `$${n.toFixed(2)}`);
 
+const paidWhen = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+function MarkPaid({ person, reload }) {
+  const n = person.next;
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => { if (!confirm) return undefined; const t = setTimeout(() => setConfirm(false), 6000); return () => clearTimeout(t); }, [confirm]);
+  if (!n.seconds) return null;
+  const go = async () => {
+    if (!confirm) { setConfirm(true); return; }
+    setConfirm(false); setBusy(true); setError('');
+    try { await api('/api/team/admin', { action: 'mark-paid', userId: person.id, payday: n.payday }); await reload(); } catch (err) { setError(err.message); }
+    setBusy(false);
+  };
+  return (
+    <div className="mt-3">
+      <button type="button" disabled={busy} onClick={go} className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-4 font-semibold text-white disabled:opacity-50 ${confirm ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-star hover:bg-star-dark'}`}>
+        <Check className="h-4 w-4" aria-hidden />{busy ? 'Saving...' : confirm ? `Tap again: I paid ${person.name.split(' ')[0]} ${dollars(n.pay)}` : `Mark ${dollars(n.pay)} as paid`}
+      </button>
+      {n.days.some((d) => d.open) && <p className="mt-1 text-xs text-text-muted">They&apos;re still clocked in. Hours added after you mark it paid will show as still owed.</p>}
+      <ErrorText>{error}</ErrorText>
+    </div>
+  );
+}
+
+function PayHistory({ person, reload }) {
+  const [open, setOpen] = useState(false);
+  const [undoing, setUndoing] = useState(null);
+  const [error, setError] = useState('');
+  const undo = async (x) => {
+    if (!window.confirm(`Undo the ${dollars(x.amount)} payment marked ${paidWhen(x.paidAt)}? Those days will show as owed again.`)) return;
+    setUndoing(x.id); setError('');
+    try { await api('/api/team/admin', { action: 'undo-payment', paymentId: x.id }); await reload(); } catch (err) { setError(err.message); }
+    setUndoing(null);
+  };
+  if (!person.history.length) return <p className="mt-2 text-xs text-text-muted">No payments recorded yet.</p>;
+  return (
+    <div className="mt-2">
+      <button type="button" className="text-xs font-semibold text-primary underline-offset-2 hover:underline" onClick={() => setOpen((v) => !v)}>{open ? 'Hide pay history' : `Pay history (${person.history.filter((x) => !x.voidedAt).length})`}</button>
+      <ErrorText>{error}</ErrorText>
+      {open && (
+        <ul className="mt-2 divide-y divide-slate-100 text-xs">
+          {person.history.map((x) => (
+            <li key={x.id} className={`flex flex-wrap items-start justify-between gap-2 py-2 ${x.voidedAt ? 'text-slate-400' : 'text-text-muted'}`}>
+              <span className="min-w-0">
+                <span className={x.voidedAt ? 'line-through' : 'font-semibold text-text-dark'}>{dollars(x.amount)}</span> for {hrs(x.seconds)} hrs, {shortDay(x.from)}{x.from !== x.to ? ` to ${shortDay(x.to)}` : ''}
+                <span className="block">Marked paid {paidWhen(x.paidAt)}{x.paidBy ? ` by ${x.paidBy}` : ''}</span>
+                {x.note && <span className="block italic">{x.note}</span>}
+                {x.voidedAt && <span className="block">Undone {paidWhen(x.voidedAt)}{x.voidedBy ? ` by ${x.voidedBy}` : ''}</span>}
+                {!x.voidedAt && x.addedSeconds > 0 && <span className="block text-amber-700">{hrs(x.addedSeconds)} hrs ({dollars(x.addedPay)}) added after this; included in what&apos;s owed.</span>}
+              </span>
+              {!x.voidedAt && <button type="button" disabled={undoing === x.id} className="shrink-0 font-semibold text-red-700 hover:underline disabled:opacity-50" onClick={() => undo(x)}>Undo</button>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 // Nate's screen: what each caller is owed and when, in big plain numbers.
-function PayView({ report, onOpenWeek }) {
+function PayView({ report, onOpenWeek, reload }) {
   const people = report.people;
   const due = people.filter((p) => p.next && p.next.pay !== null);
   const total = due.reduce((n, p) => n + p.next.pay, 0);
   return (
     <>
-      {due.length > 1 && <p className="text-sm text-text-muted">Owed on the next paydays: <span className="text-lg font-bold tabular-nums text-primary">{dollars(total)}</span></p>}
+      {due.length > 1 && <p className="text-sm text-text-muted">Owed now (not yet marked paid): <span className="text-lg font-bold tabular-nums text-primary">{dollars(total)}</span></p>}
       {!people.length && <Card><p className="text-sm text-text-muted">No active callers yet.</p></Card>}
       <div className="grid gap-4 lg:grid-cols-2">
         {people.map((p) => {
-          if (!p.next) return <Card key={p.id} title={p.name}><p className="text-sm text-text-muted">No payday set. Pick one under People and logins (Week or Month view).</p></Card>;
+          if (!p.next) return <Card key={p.id} title={p.name}><p className="text-sm text-text-muted">No payday set. Pick one under People and logins (Week or Month view).</p><PayHistory person={p} reload={reload} /></Card>;
           const n = p.next;
           const isToday = n.payday === report.today;
           return (
             <Card key={p.id} title={p.name}>
               <p className="text-sm font-semibold text-text-muted">{isToday ? 'Pay today' : 'Next payday'}: <span className="text-text-dark">{WEEKDAYS[p.payDay]}, {shortDay(n.payday)}</span></p>
               <p className="mt-1 text-4xl font-bold tabular-nums text-primary">{dollars(n.pay)}</p>
-              <p className="mt-1 text-sm text-text-muted">{hrs(n.seconds)} hours × {p.hourlyRate === null ? 'no rate' : `$${p.hourlyRate.toFixed(2)}/hr`}, for {formatDay(n.from)} to {formatDay(n.to)}</p>
-              {!n.finished && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">This pay week isn&apos;t over yet, so this amount can still go up.</p>}
+              {n.seconds > 0 && <p className="mt-1 text-sm text-text-muted">{hrs(n.seconds)} hours × {p.hourlyRate === null ? 'no rate' : `$${p.hourlyRate.toFixed(2)}/hr`}, not yet paid, {formatDay(n.from)} to {formatDay(n.to)}</p>}
+              {n.paid && <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">Paid {dollars(n.paid.amount)} for this payday, marked {paidWhen(n.paid.paidAt)}{n.paid.paidBy ? ` by ${n.paid.paidBy}` : ''}.{n.seconds ? ' The amount above came in after that.' : ''}</p>}
+              {n.earlier && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Includes days from before this pay week that were never marked paid.</p>}
+              {!n.finished && n.seconds > 0 && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">This pay week isn&apos;t over yet, so this amount can still go up.</p>}
               <ul className="mt-3 divide-y divide-slate-100 text-sm">
                 {n.days.map((d) => (
                   <li key={d.day} className="flex items-center justify-between gap-2 py-1.5">
@@ -361,17 +424,20 @@ function PayView({ report, onOpenWeek }) {
                     <span className="tabular-nums text-text-muted"><span className="mr-2 text-xs">{formatHours(d.seconds)}</span>{hrs(d.seconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{d.pay === null ? '' : `$${d.pay.toFixed(2)}`}</span></span>
                   </li>
                 ))}
-                {!n.days.length && <li className="py-1.5 text-text-muted">No hours yet this pay week.</li>}
+                {n.extraSeconds > 0 && <li className="flex items-center justify-between gap-2 py-1.5"><span className="text-amber-800">Hours added after an earlier payment</span><span className="tabular-nums text-text-muted">{hrs(n.extraSeconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{dollars(n.extraPay)}</span></span></li>}
+                {!n.days.length && !n.extraSeconds && <li className="py-1.5 text-text-muted">Nothing owed right now.</li>}
               </ul>
+              <MarkPaid person={p} reload={reload} />
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-text-muted">
-                <span>Last payday {shortDay(p.previous.payday)}: {dollars(p.previous.pay)} for {hrs(p.previous.seconds)} hrs ({shortDay(p.previous.from)} to {shortDay(p.previous.to)})</span>
+                <span>{p.lastPayment ? `Last paid ${paidWhen(p.lastPayment.paidAt)}: ${dollars(p.lastPayment.amount)} for ${hrs(p.lastPayment.seconds)} hrs (${shortDay(p.lastPayment.from)} to ${shortDay(p.lastPayment.to)})` : 'No payments recorded yet.'}</span>
                 <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onOpenWeek(mondayOf(n.to))}>See or fix these days</button>
               </div>
+              <PayHistory person={p} reload={reload} />
             </Card>
           );
         })}
       </div>
-      <p className="text-xs text-text-muted">Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Each payday pays the 7 days ending on that payday, payday included (Krystle: Saturday to Friday; Juan Carlos: through Saturday). * = hours set by hand.</p>
+      <p className="text-xs text-text-muted">Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Each payday pays the days worked through that payday that aren&apos;t marked paid yet (both callers: Sunday to Saturday, paid Saturday). Tap Mark as paid after you pay; it saves the amount in the pay history. * = hours set by hand.</p>
     </>
   );
 }
@@ -691,7 +757,7 @@ function AdminView({ me, onLogout, week, onWeek, onActed }) {
       </div>
       <ErrorText>{error}</ErrorText>
       {!data && !error && <p className="text-sm text-text-muted">{view === 'pay' ? 'Loading pay...' : `Loading the ${view}...`}</p>}
-      {data && view === 'pay' && data.report.today && <PayView report={data.report} onOpenWeek={openWeek} />}
+      {data && view === 'pay' && data.report.today && <PayView report={data.report} onOpenWeek={openWeek} reload={load} />}
       {data && view === 'pay' && data.requests.length > 0 && <p className="text-sm text-amber-800">{data.requests.length} open fix request{data.requests.length > 1 ? 's' : ''}. Switch to Week to see {data.requests.length > 1 ? 'them' : 'it'}.</p>}
       {data && view === 'month' && data.report.mondays && <MonthView report={data.report} month={month} onOpenWeek={openWeek} />}
       {data && data.resetRequests?.length > 0 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{data.resetRequests.map((r) => r.name.split(' ')[0]).join(', ')} asked for a new password. See Password help under People and logins.</p>}
