@@ -359,18 +359,38 @@ function MarkPaid({ person, week, reload }) {
   );
 }
 
+// Days paid before this page kept track (or paid outside it).
+function PaidThrough({ person, reload }) {
+  const [value, setValue] = useState(person.paidThrough || '');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const save = async () => {
+    setBusy(true); setError('');
+    try { await api('/api/team/admin', { action: 'set-paid-through', userId: person.id, paidThrough: value }); await reload(); } catch (err) { setError(err.message); }
+    setBusy(false);
+  };
+  return (
+    <details className="mt-2 text-xs text-text-muted">
+      <summary className="cursor-pointer">{person.paidThrough ? `Paid outside this page through ${shortDay(person.paidThrough)}` : 'Paid some days outside this page?'}</summary>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-1">Paid through <input type="date" value={value} onChange={(e) => setValue(e.target.value)} className="rounded border border-slate-300 bg-white px-2 py-1" /></label>
+        <button type="button" disabled={busy} onClick={save} className="rounded bg-primary px-3 py-1 font-semibold text-white disabled:opacity-50">Save</button>
+      </div>
+      <p className="mt-1">Days on or before this date count as already paid and don&apos;t show as owed.</p>
+      <ErrorText>{error}</ErrorText>
+    </details>
+  );
+}
+
 function PayWeek({ person, week, today, reload }) {
   const rate = person.hourlyRate === null ? 'no rate' : `$${person.hourlyRate.toFixed(2)}/hr`;
   return (
     <section className={`mt-4 rounded-xl border p-4 ${week.current ? 'border-star/40 bg-white' : 'border-amber-300 bg-amber-50/40'}`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-sm font-bold text-text-dark">Work week {shortDay(week.from)} to {shortDay(week.to)}</h3>
-        <span className="text-xs font-semibold text-text-muted">{week.payday === today ? 'Payday today' : week.finished ? `Payday was ${WEEKDAYS[person.payDay]}, ${shortDay(week.payday)}` : `Payday ${WEEKDAYS[person.payDay]}, ${shortDay(week.payday)}`}</span>
-      </div>
-      <p className="mt-1 text-2xl font-bold tabular-nums text-primary">{dollars(week.pay)}</p>
-      {week.seconds > 0 && <p className="text-xs text-text-muted">{hrs(week.seconds)} hours × {rate}, not yet marked paid</p>}
+      <p className="text-sm font-semibold text-text-muted">{week.payday === today ? 'Pay today' : week.finished ? 'Payday was' : 'Next payday'}: <span className="text-text-dark">{WEEKDAYS[person.payDay]}, {shortDay(week.payday)}</span>{week.finished && <span className="ml-1 text-amber-800">(not marked paid)</span>}</p>
+      <p className="mt-1 text-3xl font-bold tabular-nums text-primary">{dollars(week.pay)}</p>
+      <p className="text-sm text-text-muted">{hrs(week.seconds)} hours × {rate}, for {shortDay(week.from)} to {shortDay(week.to)}</p>
       {week.paid && <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-900">Paid {dollars(week.paid.amount)} for this week, marked {paidWhen(week.paid.paidAt)}{week.paid.paidBy ? ` by ${week.paid.paidBy}` : ''}.{week.seconds ? ' The amount above came in after that.' : ''}</p>}
-      {!week.finished && week.seconds > 0 && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">This week isn&apos;t over yet, so this amount can still go up.</p>}
+      {!week.finished && week.seconds > 0 && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">This pay week isn&apos;t over yet, so this amount can still go up.</p>}
       <ul className="mt-2 divide-y divide-slate-100 text-sm">
         {week.days.map((d) => (
           <li key={d.day} className="flex items-center justify-between gap-2 py-1.5">
@@ -386,38 +406,71 @@ function PayWeek({ person, week, today, reload }) {
   );
 }
 
-function PayHistory({ person, reload }) {
-  const [open, setOpen] = useState(false);
+// Every week marked paid, newest first, for all callers. Kept for good; Undo
+// moves a week back to owed and leaves the record crossed out.
+function PaidWeeks({ people, reload }) {
+  const [who, setWho] = useState('all');
+  const [openId, setOpenId] = useState(null);
+  const [showUndone, setShowUndone] = useState(false);
   const [undoing, setUndoing] = useState(null);
   const [error, setError] = useState('');
+  const rows = people.flatMap((p) => p.history.map((x) => ({ ...x, person: p })))
+    .filter((x) => (who === 'all' || x.person.id === who) && (showUndone || !x.voidedAt))
+    .sort((a, b) => (a.paidAt < b.paidAt ? 1 : -1));
   const undo = async (x) => {
-    if (!window.confirm(`Undo the ${dollars(x.amount)} payment marked ${paidWhen(x.paidAt)}? Those days will show as owed again.`)) return;
+    if (!window.confirm(`Undo the ${dollars(x.amount)} payment to ${x.person.name}? That week will show as owed again.`)) return;
     setUndoing(x.id); setError('');
     try { await api('/api/team/admin', { action: 'undo-payment', paymentId: x.id }); await reload(); } catch (err) { setError(err.message); }
     setUndoing(null);
   };
-  if (!person.history.length) return null;
+  const paidTotal = rows.filter((x) => !x.voidedAt).reduce((n, x) => n + (x.amount || 0), 0);
   return (
-    <div className="mt-2">
-      <button type="button" className="text-xs font-semibold text-primary underline-offset-2 hover:underline" onClick={() => setOpen((v) => !v)}>{open ? 'Hide pay history' : `Pay history (${person.history.filter((x) => !x.voidedAt).length})`}</button>
+    <Card title="Paid weeks" action={
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <select aria-label="Whose payments" value={who} onChange={(e) => setWho(e.target.value)} className="rounded border border-slate-300 bg-white px-2 py-1.5">
+          <option value="all">Everyone</option>
+          {people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select>
+        <label className="flex items-center gap-1 text-text-muted"><input type="checkbox" checked={showUndone} onChange={(e) => setShowUndone(e.target.checked)} /> Show undone</label>
+      </div>
+    }>
       <ErrorText>{error}</ErrorText>
-      {open && (
-        <ul className="mt-2 divide-y divide-slate-100 text-xs">
-          {person.history.map((x) => (
-            <li key={x.id} className={`flex flex-wrap items-start justify-between gap-2 py-2 ${x.voidedAt ? 'text-slate-400' : 'text-text-muted'}`}>
-              <span className="min-w-0">
-                <span className={x.voidedAt ? 'line-through' : 'font-semibold text-text-dark'}>{dollars(x.amount)}</span> for {hrs(x.seconds)} hrs, {shortDay(x.from)}{x.from !== x.to ? ` to ${shortDay(x.to)}` : ''}
-                <span className="block">Marked paid {paidWhen(x.paidAt)}{x.paidBy ? ` by ${x.paidBy}` : ''}</span>
-                {x.note && <span className="block italic">{x.note}</span>}
-                {x.voidedAt && <span className="block">Undone {paidWhen(x.voidedAt)}{x.voidedBy ? ` by ${x.voidedBy}` : ''}</span>}
-                {!x.voidedAt && x.addedSeconds > 0 && <span className="block text-amber-700">{hrs(x.addedSeconds)} hrs ({dollars(x.addedPay)}) added after this; included in what&apos;s owed.</span>}
-              </span>
-              {!x.voidedAt && <button type="button" disabled={undoing === x.id} className="shrink-0 font-semibold text-red-700 hover:underline disabled:opacity-50" onClick={() => undo(x)}>Undo</button>}
+      {!rows.length && <p className="text-sm text-text-muted">Nothing marked paid yet. When you tap Mark this week paid, the week moves here.</p>}
+      {rows.length > 0 && <p className="mb-2 text-xs text-text-muted">{rows.filter((x) => !x.voidedAt).length} payments shown, {dollars(paidTotal)} in all.</p>}
+      <ul className="divide-y divide-slate-100">
+        {rows.map((x) => {
+          const open = openId === x.id;
+          return (
+            <li key={x.id} className={`py-2.5 text-sm ${x.voidedAt ? 'text-slate-400' : ''}`}>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <button type="button" className="min-w-0 text-left" onClick={() => setOpenId(open ? null : x.id)} aria-expanded={open}>
+                  <span className={`font-semibold ${x.voidedAt ? 'line-through' : 'text-text-dark'}`}>{x.person.name}</span>
+                  <span className="text-text-muted">: work week {shortDay(x.from)} to {shortDay(x.to)}</span>
+                  <span className="block text-xs text-text-muted">{hrs(x.seconds)} hrs · marked paid {paidWhen(x.paidAt)}{x.paidBy ? ` by ${x.paidBy}` : ''}{x.days.length ? (open ? ' · hide days' : ' · show days') : ''}</span>
+                  {x.note && <span className="block text-xs italic text-text-muted">{x.note}</span>}
+                  {x.voidedAt && <span className="block text-xs">Undone {paidWhen(x.voidedAt)}{x.voidedBy ? ` by ${x.voidedBy}` : ''}</span>}
+                  {!x.voidedAt && x.addedSeconds > 0 && <span className="block text-xs text-amber-700">{hrs(x.addedSeconds)} hrs ({dollars(x.addedPay)}) added to these days after this; shown as owed.</span>}
+                </button>
+                <span className="flex shrink-0 items-center gap-3">
+                  <span className={`font-bold tabular-nums ${x.voidedAt ? 'line-through' : 'text-primary'}`}>{dollars(x.amount)}</span>
+                  {!x.voidedAt && <button type="button" disabled={undoing === x.id} className="text-xs font-semibold text-red-700 hover:underline disabled:opacity-50" onClick={() => undo(x)}>Undo</button>}
+                </span>
+              </div>
+              {open && x.days.length > 0 && (
+                <ul className="mt-2 divide-y divide-slate-100 rounded-lg bg-slate-50 px-3 text-xs">
+                  {x.days.map((d) => (
+                    <li key={d.day} className="flex justify-between gap-2 py-1.5">
+                      <span className="text-text-dark">{formatDay(d.day)}{d.setByHand && <span title="Set by hand" className="ml-1 text-amber-600">*</span>}</span>
+                      <span className="tabular-nums text-text-muted">{formatHours(d.seconds)} · {hrs(d.seconds)} hrs <span className="ml-2 inline-block min-w-[56px] text-right font-semibold text-text-dark">{d.pay === null ? '' : `$${d.pay.toFixed(2)}`}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
-          ))}
-        </ul>
-      )}
-    </div>
+          );
+        })}
+      </ul>
+    </Card>
   );
 }
 
@@ -432,7 +485,7 @@ function PayView({ report, onOpenWeek, reload }) {
       {!people.length && <Card><p className="text-sm text-text-muted">No active callers yet.</p></Card>}
       <div className="grid items-start gap-4 lg:grid-cols-2">
         {people.map((p) => {
-          if (!p.next) return <Card key={p.id} title={p.name}><p className="text-sm text-text-muted">No payday set. Pick one under People and logins (Week or Month view).</p><PayHistory person={p} reload={reload} /></Card>;
+          if (!p.next) return <Card key={p.id} title={p.name}><p className="text-sm text-text-muted">No payday set. Pick one under People and logins (Week or Month view).</p></Card>;
           const older = p.weeks.filter((w) => !w.current);
           return (
             <Card key={p.id} title={p.name}>
@@ -440,16 +493,18 @@ function PayView({ report, onOpenWeek, reload }) {
               <p className="mt-1 text-4xl font-bold tabular-nums text-primary">{dollars(p.next.pay)}</p>
               {older.length > 0 && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{older.length === 1 ? '1 earlier week is' : `${older.length} earlier weeks are`} not marked paid yet. If you already paid it, tap Mark this week paid on that week.</p>}
               {p.weeks.map((w) => <PayWeek key={w.payday} person={p} week={w} today={report.today} reload={reload} />)}
+              {!p.weeks.length && <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">All paid up. Next payday {WEEKDAYS[p.payDay]}, {shortDay(p.next.payday === report.today ? addDays(p.next.payday, 7) : p.next.payday)}.</p>}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-text-muted">
                 <span>{p.lastPayment ? `Last marked paid ${paidWhen(p.lastPayment.paidAt)}: ${dollars(p.lastPayment.amount)} for ${hrs(p.lastPayment.seconds)} hrs (${shortDay(p.lastPayment.from)} to ${shortDay(p.lastPayment.to)})` : 'No payments recorded yet.'}</span>
                 <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onOpenWeek(mondayOf(p.next.payday))}>See or fix these days</button>
               </div>
-              <PayHistory person={p} reload={reload} />
+              <PaidThrough person={p} reload={reload} />
             </Card>
           );
         })}
       </div>
-      <p className="text-xs text-text-muted">Work weeks run Monday to Saturday and are paid Saturday. Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Tap Mark this week paid after you pay; it saves the amount in the pay history, and Undo puts it back. * = hours set by hand.</p>
+      <PaidWeeks people={people} reload={reload} />
+      <p className="text-xs text-text-muted">Work weeks run Monday to Saturday and are paid Saturday. Hours count to the nearest quarter hour each day (1 to 7 minutes rounds down, 8 to 14 rounds up). Lunch and breaks are not paid. Tap Mark this week paid after you pay: the week moves to Paid weeks below, and Undo there puts it back. * = hours set by hand.</p>
     </>
   );
 }

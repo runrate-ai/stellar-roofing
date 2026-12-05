@@ -145,6 +145,15 @@ export async function POST(request) {
       return json({ ok: true });
     }
 
+    if (b.action === 'set-paid-through' && UUID.test(b.userId || '')) {
+      const value = b.paidThrough ? String(b.paidThrough) : null;
+      if (value && !validDay(value)) return json({ error: 'Pick a date.' }, 400);
+      const rows = await q('UPDATE team_users SET paid_through=$1 WHERE id=$2 RETURNING id', [value, b.userId]);
+      if (!rows[0]) return json({ error: 'Person not found.' }, 404);
+      await logAdminAction(user.id, b.userId, 'set-paid-through', value || 'cleared');
+      return json({ ok: true });
+    }
+
     if (b.action === 'mark-paid' && UUID.test(b.userId || '')) {
       if (!validDay(b.payday)) return json({ error: 'Pick a payday.' }, 400);
       const target = await q(`SELECT id FROM team_users WHERE id=$1 AND role='caller'`, [b.userId]);
