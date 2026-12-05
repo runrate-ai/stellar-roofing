@@ -305,3 +305,6 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 - 2026-12-04: Created retargeting audiences: video engaged viewers 90d (66 videos), FB Page engagers 60d, Form 10 opened / opened-not-submitted / submitted 90d. IG engagers blocked (no access to Stellar IG for audiences).
 - 2026-12-04: Added FB Leads stage 'Christmas Offer Sent (Dec 4 text)' and published workflow 4.1 (tag xmas offer text -> stage + SMS). Texted the Christmas TV offer to 53 FB leads at Brandon's go: 49 delivered, 1 undelivered, 3 skipped (prior STOP).
 - 2026-12-04: Added the Christmas offer FAQ to the GHL knowledge base 'Stellar Roofing' (test retrieval: strong match). Remove after Dec 31.
+
+## 2026-12-04 (later) - newer neighborhoods off call boards
+Dated each cold-list contact's neighborhood from Davidson parcel data (subdivision + median lot date). At Brandon's go removed 2015+ neighborhoods from both WAVV boards: 236 Juan, 233 Krystle, 0 failures. Contacts remain in GHL.
