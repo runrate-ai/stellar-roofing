@@ -308,3 +308,8 @@ Published the call accuracy update: late GHL calls rechecked, 30-second calls, l
 
 ## 2026-12-04 (later) - newer neighborhoods off call boards
 Dated each cold-list contact's neighborhood from Davidson parcel data (subdivision + median lot date). At Brandon's go removed 2015+ neighborhoods from both WAVV boards: 236 Juan, 233 Krystle, 0 failures. Contacts remain in GHL.
+
+## 2026-12-05 - Answer Boost, Nate voicemail, new leads for Krystle
+- Both WAVV boards: Answer Boost, 3 lines, 35 s ring, locked (Brandon's request; undoes Dec 1 cut to 2 lines).
+- Nate cold-call voicemail made in his ElevenLabs clone; Brandon uploaded it and set it as his Outbound Voicemail. Krystle/Juan likely need to select it in their own logins.
+- 6,173 new homeowners for Krystle (Hendersonville 4,487 via Sumner parcels; Brentwood/Joelton/Whites Creek 1,734 via Davidson incl. 2015+ cut), tags cold list - madison area + area tag; board New now 7,817.
