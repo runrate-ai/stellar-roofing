@@ -396,7 +396,7 @@ function PayHistory({ person, reload }) {
     try { await api('/api/team/admin', { action: 'undo-payment', paymentId: x.id }); await reload(); } catch (err) { setError(err.message); }
     setUndoing(null);
   };
-  if (!person.history.length) return <p className="mt-2 text-xs text-text-muted">No payments recorded yet.</p>;
+  if (!person.history.length) return null;
   return (
     <div className="mt-2">
       <button type="button" className="text-xs font-semibold text-primary underline-offset-2 hover:underline" onClick={() => setOpen((v) => !v)}>{open ? 'Hide pay history' : `Pay history (${person.history.filter((x) => !x.voidedAt).length})`}</button>
