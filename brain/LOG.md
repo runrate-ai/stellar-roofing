@@ -316,3 +316,6 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 
 ## 2026-12-05 (later) - timesheet pay history
 - Pay tab: one section per Mon-Sat work week, Mark this week paid, pay history with Undo (team_payments). Krystle now paid Saturdays. No past payments backfilled; Brandon marks paid weeks. LIVE (0d9fa9c, 662d088, 6a20118).
+
+## 2026-12-05 (evening) - timesheet paid weeks list
+- Paid weeks leave the cards and go to a Paid weeks list on the Pay tab (days saved, Undo). New paid-through date per caller; Krystle through Nov 27 (open period Nov 28-Dec 5), Juan through Nov 28. LIVE (154fcc7).

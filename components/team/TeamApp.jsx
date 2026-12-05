@@ -398,6 +398,12 @@ function PayWeek({ person, week, today, reload }) {
             <span className="tabular-nums text-text-muted"><span className="mr-2 text-xs">{formatHours(d.seconds)}</span>{hrs(d.seconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{d.pay === null ? '' : `$${d.pay.toFixed(2)}`}</span></span>
           </li>
         ))}
+        {week.current && today <= week.payday && !week.days.some((d) => d.day === today) && (
+          <li className="flex items-center justify-between gap-2 py-1.5">
+            <span className="text-text-dark">{formatDay(today)} <span className="ml-1.5 text-xs text-text-muted">today, not clocked in yet</span></span>
+            <span className="tabular-nums text-text-muted"><span className="mr-2 text-xs">0h 00m</span>0.00 hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">$0.00</span></span>
+          </li>
+        )}
         {week.extraSeconds > 0 && <li className="flex items-center justify-between gap-2 py-1.5"><span className="text-amber-800">Hours added after an earlier payment</span><span className="tabular-nums text-text-muted">{hrs(week.extraSeconds)} hrs <span className="ml-2 inline-block min-w-[64px] text-right font-semibold text-text-dark">{dollars(week.extraPay)}</span></span></li>}
         {!week.days.length && !week.extraSeconds && <li className="py-1.5 text-text-muted">{week.paid ? 'Nothing else owed for this week.' : 'No hours yet this week.'}</li>}
       </ul>
