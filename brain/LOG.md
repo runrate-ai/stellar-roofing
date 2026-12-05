@@ -313,3 +313,6 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - Both WAVV boards: Answer Boost, 3 lines, 35 s ring, locked (Brandon's request; undoes Dec 1 cut to 2 lines).
 - Nate cold-call voicemail made in his ElevenLabs clone; Brandon uploaded it and set it as his Outbound Voicemail. Krystle/Juan likely need to select it in their own logins.
 - 6,173 new homeowners for Krystle (Hendersonville 4,487 via Sumner parcels; Brentwood/Joelton/Whites Creek 1,734 via Davidson incl. 2015+ cut), tags cold list - madison area + area tag; board New now 7,817.
+
+## 2026-12-05 (later) - timesheet pay history
+- Pay tab: one section per Mon-Sat work week, Mark this week paid, pay history with Undo (team_payments). Krystle now paid Saturdays. No past payments backfilled; Brandon marks paid weeks. LIVE (0d9fa9c, 662d088, 6a20118).
