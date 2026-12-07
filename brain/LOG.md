@@ -319,3 +319,6 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 
 ## 2026-12-05 (evening) - timesheet paid weeks list
 - Paid weeks leave the cards and go to a Paid weeks list on the Pay tab (days saved, Undo). New paid-through date per caller; Krystle through Nov 27 (open period Nov 28-Dec 5), Juan through Nov 28. LIVE (154fcc7).
+
+## 2026-12-06 - cold call review + caller registry
+- Saturday report (Answer Boost: more reach per hour, not more 1 min+ calls; Juan blocks up). Transcript review findings, opener card on Desktop. Free Caller Registry submitted for 37 numbers (ID FCRFE12072026035531293).
