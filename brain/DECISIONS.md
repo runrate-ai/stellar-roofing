@@ -82,3 +82,6 @@ For the dedicated Facebook funnel page (replaces instant forms for new ads):
 - **Stopped visitors (out of area, renters, mobile homes):** dropped. Nothing to GHL, no Meta Lead event; counted in PostHog only.
 - **Offers on the page:** Christmas offer plus free gutters and the Puppy Promise, labelled retail replacements only (this overrides the Dec 3 "no other offer" for this page). So no insurance/claim sections on this page.
 Why: 26 of 55 Facebook leads from Nov 7 to Dec 7 were outside the core area and none of those booked.
+
+## 2026-12-07: Christmas TV is limited to 10; 7 left
+Brandon: "only 10 are being given away and theres only 7 left". The Facebook funnel page shows this (`tvsTotal` / `tvsLeft` in `lib/funnels.js`, entry `christmas`). Update `tvsLeft` only from a count Brandon or Nate gives; never guess. The page also has a 10-minute per-visitor timer at Brandon's request; its wording must not say the offer or a hold expires at zero.

@@ -328,3 +328,5 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - Read Brandon's Muse mock in his Chrome; kept the layout, fixed the copy (fake 10-minute timer, invented '21-point', insurance sections, missing bonded/Goodlettsville/phone).
 - Brandon decided: 10-county service area, stop mobile homes, drop stopped visitors, Christmas offer + gutters + Puppy Promise on the page.
 - Built `/lp/christmas` with an 8-step qualifying form and a server-side check; tested locally incl. one test lead in GHL. Not committed, not published.
+- Later: added Nate's promo video, the Trusty job gallery and real photos; swapped the Dec 31 countdown for a 10-minute per-visitor timer in a sticky top bar (honest wording: the offer itself ends Dec 31); TVs limited to 10 with 7 left (Brandon); phone stays (629) 356-4290.
+- Phone pass at 375 px: shorter timer bar, ZIP field on the first screen, offer values under titles, full-width buttons, bigger tap areas. Not on a real phone. Still uncommitted, not published.
