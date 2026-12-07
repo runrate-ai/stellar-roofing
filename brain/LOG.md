@@ -335,3 +335,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - Brandon: "Yes, publish it". Build passed; funnel files committed (`51c164b`) and pushed; `get.thestellarroofing.com/christmas` live. Live checks: pages 200, out-of-area refused, pixel PageView/FormStart/QualifyZipPass and PostHog firing. No live lead submitted; no ad set yet.
 - Midday: read Christmas ad results (5 ads made all 17 leads); Meta refused a website ad set in the CBO campaign; staged a draft campaign `52562477831501` for the funnel; waiting on Brandon's budget. Recheck Meta for today's Lead event.
 - Brandon: Christmas to $50/day (done, live), funnel campaign at $150/day: ad set + 5 top ads staged as a validated draft, not published. Lead event not yet visible in Meta stats.
+- Brandon: "Turn it on now". Funnel campaign published: ad set $150/day + 5 ads ACTIVE, in review. Lead event still not visible in Meta stats at publish; recheck first next session.
