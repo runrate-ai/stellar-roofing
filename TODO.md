@@ -4,11 +4,32 @@ The one list for PPC, SEO, and website work, **in priority order**. Work top to 
 
 Brandon's own action items are also GHL tasks (with due dates), on the internal contact **"Stellar Game Plan (internal)"**, assigned to Brandon.
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-07
 
 Reference files: [PPC-LAUNCH.md](PPC-LAUNCH.md) · [PPC-AUDIT.md](PPC-AUDIT.md) · [CONTENT-PLAN.md](CONTENT-PLAN.md) · [LOCAL-SEO-AUDIT.md](LOCAL-SEO-AUDIT.md) · [LINK-PROSPECTS.md](LINK-PROSPECTS.md) · [KEYWORD-AUDIT.md](KEYWORD-AUDIT.md) · [BLOG_CONFIG.md](BLOG_CONFIG.md) · [TOMORROW.md](TOMORROW.md) (original funnel launch notes)
 
 > **Where we left off, and what's next, lives in [brain/NOW.md](brain/NOW.md).** This file is the full list.
+
+## 🎄 Christmas Facebook funnel (live 2026-12-07; details in brain/NOW.md, top two items)
+
+Done 2026-12-07:
+- [x] Funnel page live: `https://get.thestellarroofing.com/christmas` (code commit `51c164b`): ZIP and homeowner qualifying, stop screens, 10-minute visitor timer, 10 TVs / 7 left.
+- [x] GHL workflows published and tested: `1.5` (text Nate + card at Website Funnel Lead) and `1.5b` (booked -> Appointment Booked).
+- [x] Meta: funnel campaign `52562477831501` live at $150/day (5 top Christmas ads to the funnel); Christmas instant-form campaign cut to $50/day; 5 funnel audiences created.
+- [x] CAPI: fallback branch "Funnel lead, no click ID" added to CAPI - Appointment Booked and CAPI - Closed Won; test booking sent Schedule to Meta.
+- [x] Lead (browser + server), QualifyZipPass and Schedule confirmed in Meta's dataset stats.
+- [x] Booking confirmation message on all 4 calendars now says (629) 356-4290.
+- [x] Stray draft ad set in the Dec 3 Christmas campaign discarded (Brandon).
+
+Open:
+- [ ] Next session: funnel ads out of review? First real `fb-funnel-lead` contacts, in area vs not, cost per qualified lead, bookings.
+- [ ] Closed Won (Purchase) fallback branch not run yet (needs a funnel deal marked Won).
+- [ ] Brandon: delete the test contact's "website funnel" card and the "brandon test appt" booking; ask Nate if he got the two test texts (10:36 and 11:10 AM CT, Dec 7).
+- [ ] Brandon: workflows 1.4, 1.4a, 1.4b show Draft (notes from Nov 17 say published). Intended?
+- [ ] Brandon/Nate: qualifying terms for the TV and $1,000 off; gutters "cannot be combined" line vs this page; is `project-01.jpg` a real Stellar job?
+- [ ] Update `tvsLeft` in `lib/funnels.js` by hand as TVs go.
+- [ ] After Dec 31: take the page down, pause the funnel campaign, remove the Christmas FAQ from the GHL knowledge base.
+- [ ] Find where (615) 660-2343 comes from in GHL (the `{{contactMethod}}` value) and fix it at the source.
 
 ## ▶ Due by Wed 2026-12-02 (48 hours, added 2026-11-30)
 
