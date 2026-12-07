@@ -98,8 +98,9 @@ export default function FunnelThankYouPage({ params }) {
             <h3 className="font-bold text-primary mb-1.5">Bring your other quotes</h3>
             <p className="text-text-muted text-sm leading-relaxed">
               Have a comparable written estimate from another licensed contractor?
-              Bring it to your appointment and we&apos;ll match it, apples to apples,
-              with the lifetime warranty still included.
+              Bring it to your appointment. If it&apos;s truly apples to apples (same
+              scope, same materials), we&apos;ll match it and beat it by $250, with the
+              lifetime workmanship warranty on replacements still included.
             </p>
           </div>
 

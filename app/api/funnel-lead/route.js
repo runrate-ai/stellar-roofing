@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getFunnel } from '../../../lib/funnels';
+import { inServiceArea } from '../../../lib/serviceArea';
 import { buildUserData, fbcValue, sendMetaEvent } from '../../../lib/metaCapi';
 
 export const runtime = 'nodejs';
@@ -126,6 +127,34 @@ export async function POST(request) {
   const address = clean(body.address, 200);
   const zip = clean(body.zip, 10);
   const landingPage = clean(body.landingPage, 1000);
+
+  // Qualifying funnels (the Facebook funnel) only accept in-area homeowners.
+  // The form stops everyone else before this point; this is the backstop, so
+  // a skipped check can never put an out-of-area lead in GHL or in Meta.
+  const qualifying = Boolean(funnel?.qualify);
+  const homeType = clean(body.homeType, 60);
+  const roofAge = clean(body.roofAge, 40);
+  if (qualifying) {
+    const realPhone = /^[2-9]\d{2}[2-9]\d{6}$/.test(phone);
+    const mobileHome = /mobile|manufactured/i.test(homeType);
+    if (!inServiceArea(zip) || body.ownsHome !== 'yes' || !homeType || mobileHome || !realPhone) {
+      return NextResponse.json({ ok: false, error: 'This request does not qualify.' }, { status: 422 });
+    }
+  }
+  const priceShopper = qualifying && timeline === 'Just getting pricing / Planning ahead';
+  // One readable line of the survey answers, saved on the contact (custom
+  // field "Roof Information") so GHL workflows can put it in Nate's lead text.
+  const surveySummary = qualifying
+    ? [
+        'Owns the home: yes',
+        `Home: ${homeType}`,
+        `Roof age: ${roofAge || 'not given'}`,
+        `Needs: ${projectType}`,
+        timeline && `When: ${timeline}`,
+        priceShopper && 'Just getting prices',
+        `Texts OK: ${body.smsConsent === true ? 'yes' : 'no, call or email'}`,
+      ].filter(Boolean).join(' | ')
+    : '';
   // Meta's click and browser IDs: kept on the contact so a later Won deal can
   // be matched back to the ad (GHL's Meta Conversion API action uses facebook_click_id).
   const fbc = clean(fbcValue({ cookie: request.cookies.get('_fbc')?.value, fbclid: clean(body.fbclid, 500) }), 600);
@@ -139,6 +168,7 @@ export async function POST(request) {
     ...(message ? [{ key: 'your_message', field_value: message }] : []),
     ...(timeline ? [{ key: 'project_urgency', field_value: timeline }] : []),
     ...(landingPage ? [{ key: 'landing_page', field_value: landingPage }] : []),
+    ...(surveySummary ? [{ key: 'roof_information', field_value: surveySummary }] : []),
     ...Object.entries(ATTRIBUTION_FIELDS)
       .filter(([param]) => clean(body[param]))
       .map(([param, key]) => ({ key, field_value: clean(body[param]) })),
@@ -169,6 +199,8 @@ export async function POST(request) {
           'funnel-lead',
           ...(SOURCE_TAG[adSource(body)] ? [SOURCE_TAG[adSource(body)]] : []),
           ...(funnel ? [`funnel-${funnel.slug}`] : []),
+          ...(qualifying ? ['fb-funnel-lead', 'qualified'] : []),
+          ...(priceShopper ? ['price-shopper'] : []),
         ]),
     ...(smsConsent ? ['sms-consent'] : []),
   ];
@@ -191,6 +223,7 @@ export async function POST(request) {
       : `New funnel lead (${SOURCE_LABEL[adSource(body)]}) – ${funnel?.adGroup || 'Nashville'}`,
     `Project: ${projectType}`,
     timeline && `Timeline: ${timeline}`,
+    qualifying && `Qualified on the form: owns the home, ${homeType}, roof age ${roofAge || 'not given'}.`,
     (address || zip) && `Property: ${[address, zip].filter(Boolean).join(', ')}`,
     message && `Message: ${message}`,
     landingPage && `Landing page: ${landingPage}`,

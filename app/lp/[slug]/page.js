@@ -8,6 +8,7 @@ import {
 import FunnelHeader from '../../../components/funnel/FunnelHeader';
 import FunnelFooter from '../../../components/funnel/FunnelFooter';
 import FunnelForm from '../../../components/funnel/FunnelForm';
+import ChristmasFunnel from '../../../components/funnel/ChristmasFunnel';
 import CallLink from '../../../components/funnel/CallLink';
 import TrustRow from '../../../components/funnel/TrustRow';
 import PromoVideo from '../../../components/PromoVideo';
@@ -53,6 +54,7 @@ export function generateMetadata({ params }) {
 export default function FunnelPage({ params }) {
   const funnel = getFunnel(params.slug);
   if (!funnel) notFound();
+  if (funnel.layout === 'christmas') return <ChristmasFunnel funnel={funnel} />;
 
   const { headline, offer, closing, steps, pillars } = funnel;
 

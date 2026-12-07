@@ -18,6 +18,10 @@ export function pushDataLayer(event, data = {}) {
   if (event === 'funnel_form_start') metaTrack('FormStart', { content_name: data.funnel_slug || data.lead_source || 'form' }, undefined, 'trackCustom');
   if (event === 'promo_video_play') metaTrack('VideoPlay', { content_name: data.click_location || 'promo' }, undefined, 'trackCustom');
   // Two-step forms: gave service + address (step 1) and reached the contact step.
+  // Qualifying funnel: passed the ZIP check (in our area), or was stopped
+  // (out of area, renter, mobile home). Used for Meta audiences.
+  if (event === 'funnel_qualify_step' && data.step === 2) metaTrack('QualifyZipPass', { content_name: data.funnel_slug || 'funnel' }, undefined, 'trackCustom');
+  if (event === 'funnel_disqualified') metaTrack('Disqualified', { content_name: data.funnel_slug || 'funnel', reason: data.reason || '' }, undefined, 'trackCustom');
   if (event === 'funnel_form_step') metaTrack('FormStep2', { content_name: data.funnel_slug || data.lead_source || 'form' }, undefined, 'trackCustom');
 }
 
