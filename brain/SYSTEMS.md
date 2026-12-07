@@ -61,6 +61,8 @@ No secrets in this file. Tokens live in `.env.local` (local) and Vercel (product
 | Brandon's tasks | On the contact "Stellar Game Plan (internal)" |
 | Test contacts | Fake number 615-555-0142; all tagged `test` for Brandon to delete |
 
+- **Christmas funnel (2026-12-07):** workflows `1.5 FB Funnel Lead - text Nate + pipeline card` `f1596f25-b513-4f43-8ec7-855eb73215ea` and `1.5b FB Funnel Lead - Booked` `07abf005-df2c-4f29-83d3-76e782aa66b3` (drafts until Brandon says publish); Facebook Leads stage Website Funnel Lead `a631c14f-1567-4f98-bbb7-46a0117caa82`; survey answers in contact field `roof_information`; calendars: Stellar Roofing & Restorations `WDGkiiKCUeTkVOqhysfd` (thank-you page embed), Free Roof Inspection `QO7LCJe62qeDxjE1VuuP`; CAPI Appointment Booked workflow `48abd3bd-9339-4bc9-89d3-5b7b86153756` listens to both. Meta audiences: all visitors `52562465534701`, no lead `52562465536301`, leads `52562465537501`, in area no lead `52562465541301`, not qualified `52562465541901`. GHL workflow builder is a cross-origin iframe: use Tab and the expand icon, not scroll or scripts.
+
 ## SEO tools
 
 - OpenSEO (paid plan, credits) with the project set up for thestellarroofing.com. Ask before any batch over 2,000 credits.
