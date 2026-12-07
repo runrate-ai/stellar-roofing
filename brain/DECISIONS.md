@@ -74,3 +74,11 @@ Callers are paid hourly rate x paid hours (currently $7/hr), no overtime, no gro
 Nate Sneed is the timesheet Owner; Brandon is an admin with the same everyday access and manages it. Other admins cannot remove the owner's admin access or turn the owner off; only the owner hands ownership on.
 
 - **2026-12-03: Keep all Meta lead campaigns running (~$240/day: Christmas TV $100, Custom Estimate $80, Round 2 $60).** Brandon: "Keep all running", after hearing it is over the ~$4,000/mo budget from Nov 27. Do not re-suggest pausing on budget grounds alone; judge by real leads/bookings.
+
+## 2026-12-07: Facebook funnel filter rules (Brandon's picks)
+For the dedicated Facebook funnel page (replaces instant forms for new ads):
+- **Service area:** accept Davidson, Sumner, Wilson, Rutherford, Williamson, Robertson, Cheatham, Montgomery, Dickson and Maury ZIPs. Everything else (outer Middle TN, East TN, other states) gets a polite stop screen.
+- **Mobile / manufactured homes:** stopped.
+- **Stopped visitors (out of area, renters, mobile homes):** dropped. Nothing to GHL, no Meta Lead event; counted in PostHog only.
+- **Offers on the page:** Christmas offer plus free gutters and the Puppy Promise, labelled retail replacements only (this overrides the Dec 3 "no other offer" for this page). So no insurance/claim sections on this page.
+Why: 26 of 55 Facebook leads from Nov 7 to Dec 7 were outside the core area and none of those booked.

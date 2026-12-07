@@ -322,3 +322,9 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 
 ## 2026-12-06 - cold call review + caller registry
 - Saturday report (Answer Boost: more reach per hour, not more 1 min+ calls; Juan blocks up). Transcript review findings, opener card on Desktop. Free Caller Registry submitted for 37 numbers (ID FCRFE12072026035531293).
+
+## 2026-12-07: Facebook funnel (built locally, not live)
+- Counted FB leads Nov 7-Dec 7: 55; 26 outside the core area (10 outer Middle TN, 16 not Middle TN); 4 booked, all core.
+- Read Brandon's Muse mock in his Chrome; kept the layout, fixed the copy (fake 10-minute timer, invented '21-point', insurance sections, missing bonded/Goodlettsville/phone).
+- Brandon decided: 10-county service area, stop mobile homes, drop stopped visitors, Christmas offer + gutters + Puppy Promise on the page.
+- Built `/lp/christmas` with an 8-step qualifying form and a server-side check; tested locally incl. one test lead in GHL. Not committed, not published.
