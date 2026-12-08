@@ -1,5 +1,5 @@
 import { q } from '../../../../lib/team/db';
-import { changePassword, currentUser, endSession, failure, hashPassword, json, logAdminAction, login, safeEqual, sameOrigin, startSession, stopActing } from '../../../../lib/team/auth';
+import { changePassword, currentUser, endAllSessions, endSession, failure, hashPassword, json, logAdminAction, login, safeEqual, sameOrigin, startSession, stopActing } from '../../../../lib/team/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,6 +37,32 @@ export async function POST(request) {
       if (user.actor) return json({ error: 'Go back to your own login to change a password.' }, 403);
       const result = await changePassword(user, body.current, body.next);
       return json(result, result.error ? 400 : 200);
+    }
+    if (body.action === 'recover') {
+      // Way back in when every admin is locked out: an admin sets a new password with the setup code.
+      const code = process.env.TEAM_SETUP_CODE;
+      const username = String(body.username || '').trim().toLowerCase();
+      const wrong = () => json({ error: 'Setup code or username is wrong.' }, 403);
+      if (!code || !/^[a-z0-9._-]{3,30}$/.test(username)) return wrong();
+      const rows = await q(`SELECT id, failed_logins, locked_until FROM team_users WHERE username=$1 AND active AND role='admin'`, [username]);
+      const admin = rows[0];
+      if (admin?.locked_until && new Date(admin.locked_until) > new Date()) return json({ error: 'Too many tries. Wait 15 minutes and try again.' }, 429);
+      if (!safeEqual(body.code || '', code)) {
+        if (admin) {
+          const fails = admin.failed_logins + 1;
+          const lock = fails >= 5 ? new Date(Date.now() + 15 * 60000).toISOString() : null;
+          await q('UPDATE team_users SET failed_logins=$1, locked_until=$2 WHERE id=$3', [lock ? 0 : fails, lock, admin.id]);
+        }
+        return wrong();
+      }
+      if (!admin) return wrong();
+      if (String(body.password || '').length < 10) return json({ error: 'Use at least 10 characters.' }, 400);
+      await q('UPDATE team_users SET password_hash=$1, must_change=false, failed_logins=0, locked_until=NULL WHERE id=$2', [await hashPassword(String(body.password)), admin.id]);
+      await endAllSessions(admin.id);
+      await q(`UPDATE team_reset_requests SET status='done' WHERE user_id=$1 AND status='open'`, [admin.id]);
+      await logAdminAction(admin.id, admin.id, 'recover-password');
+      await startSession(admin.id);
+      return json({ ok: true });
     }
     if (body.action === 'setup') {
       const code = process.env.TEAM_SETUP_CODE;

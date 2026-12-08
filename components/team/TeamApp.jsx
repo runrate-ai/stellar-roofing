@@ -74,6 +74,7 @@ function AuthForm({ mode, onDone }) {
   const [busy, setBusy] = useState(false);
   const [forgot, setForgot] = useState(false);
   const [asked, setAsked] = useState(false);
+  const [recover, setRecover] = useState(false);
   const set = (k) => (e) => setF((v) => ({ ...v, [k]: e.target.value }));
   const submit = async (e) => {
     e.preventDefault();
@@ -84,7 +85,7 @@ function AuthForm({ mode, onDone }) {
         setAsked(true);
         return;
       }
-      await api('/api/team/auth', { action: mode, ...f });
+      await api('/api/team/auth', { action: recover ? 'recover' : mode, ...f });
       // Stay on "One moment" until the next screen is ready.
       await onDone();
     } catch (err) { setError(err.message); } finally { setBusy(false); }
@@ -94,11 +95,15 @@ function AuthForm({ mode, onDone }) {
     <div className="flex min-h-screen items-center justify-center bg-bg-alt px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-xl border border-slate-200 bg-white p-6">
         <Brand />
-        <h1 className="text-xl font-bold text-primary">{forgot ? 'Forgot your password?' : titles[mode]}</h1>
+        <h1 className="text-xl font-bold text-primary">{recover ? 'Admin: get back in' : forgot ? 'Forgot your password?' : titles[mode]}</h1>
         <ErrorText>{error}</ErrorText>
         {forgot && (asked
           ? <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">Request sent. Brandon or Nate will send you a temporary password. Log in with it and you will pick a new one.</p>
           : <p className="text-sm text-text-muted">Enter your username. Brandon or Nate will get your request and send you a temporary password.</p>)}
+        {recover && <>
+          <p className="text-sm text-text-muted">For admins only. Enter the setup code, your username and a new password.</p>
+          <Field label="Setup code"><input className={input} type="password" required autoComplete="off" onChange={set('code')} /></Field>
+        </>}
         {mode === 'setup' && <>
           <Field label="Setup code"><input className={input} type="password" required autoComplete="off" onChange={set('code')} /></Field>
           <Field label="Your name"><input className={input} required autoComplete="name" onChange={set('name')} /></Field>
@@ -108,9 +113,10 @@ function AuthForm({ mode, onDone }) {
           <Field label="Temporary password"><input className={input} type="password" required autoComplete="current-password" onChange={set('current')} /></Field>
           <Field label="New password (10+ characters)"><input className={input} type="password" required minLength={10} autoComplete="new-password" onChange={set('next')} /></Field>
         </>}
-        {mode !== 'change-password' && !forgot && <Field label={mode === 'setup' ? 'Password (10+ characters)' : 'Password'}><input className={input} type="password" required autoComplete={mode === 'setup' ? 'new-password' : 'current-password'} onChange={set('password')} /></Field>}
+        {mode !== 'change-password' && !forgot && <Field label={mode === 'setup' ? 'Password (10+ characters)' : recover ? 'New password (10+ characters)' : 'Password'}><input key={recover ? 'new' : 'cur'} className={input} type="password" required minLength={mode === 'setup' || recover ? 10 : undefined} autoComplete={mode === 'setup' || recover ? 'new-password' : 'current-password'} onChange={set('password')} /></Field>}
         {!(forgot && asked) && <button type="submit" disabled={busy} className={`${primaryBtn} w-full`}>{busy ? 'One moment...' : forgot ? 'Send request' : 'Continue'}</button>}
-        {mode === 'login' && <button type="button" className="w-full text-center text-sm font-semibold text-primary underline-offset-2 hover:underline" onClick={() => { setForgot(!forgot); setAsked(false); setError(''); }}>{forgot ? 'Back to log in' : 'Forgot password?'}</button>}
+        {mode === 'login' && <button type="button" className="w-full text-center text-sm font-semibold text-primary underline-offset-2 hover:underline" onClick={() => { setForgot(!forgot && !recover); setRecover(false); setAsked(false); setError(''); }}>{forgot || recover ? 'Back to log in' : 'Forgot password?'}</button>}
+        {mode === 'login' && forgot && !asked && <button type="button" className="w-full text-center text-xs text-text-muted underline-offset-2 hover:underline" onClick={() => { setForgot(false); setRecover(true); setError(''); }}>Admin and locked out? Use the setup code</button>}
       </form>
     </div>
   );
