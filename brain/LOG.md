@@ -347,3 +347,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-07 night: 5 Christmas carousels (30 slides) made, not uploaded; 10 ungrouped WAVV numbers listed for Free Caller Registry (Brandon to submit).
 
 - 2026-12-07 night: 5 Christmas carousels uploaded and launched live as a new campaign (`52562576659501`, $50/day, website funnel, pixel Lead). All 5 ads active / in review. Funnel campaign left at $150/day; Meta lead spend now $250/day.
+- 2026-12-07 night: Brandon paused the Christmas instant-form campaign (`52561706406901`, read back PAUSED). Meta lead spend is $200/day, all to the website funnel.
