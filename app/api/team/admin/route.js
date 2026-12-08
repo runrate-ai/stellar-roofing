@@ -36,7 +36,8 @@ export async function GET(request) {
     const users = await q(`SELECT id, name, username, role, active, is_owner, hourly_rate, pay_day, ghl_user_id, start_date::text AS start_date FROM team_users ORDER BY active DESC, is_owner DESC, role, name`);
     const requests = await q(`SELECT r.id, r.work_day::text AS day, r.note, u.name FROM team_fix_requests r JOIN team_users u ON u.id=r.user_id WHERE r.status='open' ORDER BY r.created_at`);
     const resetRequests = await q(`SELECT r.id, r.user_id, r.created_at, u.name FROM team_reset_requests r JOIN team_users u ON u.id=r.user_id WHERE r.status='open' ORDER BY r.created_at`);
-    return json({ report, users: users.map(({ ghl_user_id: _g, ...u }) => ({ ...u, payDay: payDayOf({ ...u, ghl_user_id: _g }) })), requests, resetRequests, presets: CALLER_PRESETS.map(({ key, name, username }) => ({ key, name, username })) });
+    const teamCode = (await q(`SELECT value FROM team_settings WHERE key='team_code'`))[0]?.value || '';
+    return json({ teamCode, report, users: users.map(({ ghl_user_id: _g, ...u }) => ({ ...u, payDay: payDayOf({ ...u, ghl_user_id: _g }) })), requests, resetRequests, presets: CALLER_PRESETS.map(({ key, name, username }) => ({ key, name, username })) });
   } catch (err) {
     return failure(err);
   }
@@ -72,6 +73,15 @@ export async function POST(request) {
       if (!target[0]) return json({ error: 'You can act as active callers only.' }, 400);
       if (!(await startActing(user.id, b.userId))) return json({ error: 'Please log in again.' }, 401);
       await logAdminAction(user.id, b.userId, 'start-acting');
+      return json({ ok: true });
+    }
+
+    if (b.action === 'set-team-code') {
+      const code = String(b.code || '').trim();
+      if (code && !/^[A-Za-z0-9-]{4,30}$/.test(code)) return json({ error: 'Use 4 to 30 letters or numbers for the team code.' }, 400);
+      if (code) await q(`INSERT INTO team_settings (key, value) VALUES ('team_code', $1) ON CONFLICT (key) DO UPDATE SET value=$1`, [code]);
+      else await q(`DELETE FROM team_settings WHERE key='team_code'`);
+      await logAdminAction(user.id, user.id, 'set-team-code', code ? 'set' : 'cleared');
       return json({ ok: true });
     }
 

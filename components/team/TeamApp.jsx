@@ -80,9 +80,14 @@ function AuthForm({ mode, onDone }) {
     e.preventDefault();
     setBusy(true); setError('');
     try {
-      if (forgot) {
+      if (forgot && !String(f.code || '').trim()) {
         await api('/api/team/auth', { action: 'forgot', username: f.username });
         setAsked(true);
+        return;
+      }
+      if (forgot) {
+        await api('/api/team/auth', { action: 'self-reset', username: f.username, code: f.code, password: f.password });
+        await onDone();
         return;
       }
       await api('/api/team/auth', { action: recover ? 'recover' : mode, ...f });
@@ -99,7 +104,7 @@ function AuthForm({ mode, onDone }) {
         <ErrorText>{error}</ErrorText>
         {forgot && (asked
           ? <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">Request sent. Brandon or Nate will send you a temporary password. Log in with it and you will pick a new one.</p>
-          : <p className="text-sm text-text-muted">Enter your username. Brandon or Nate will get your request and send you a temporary password.</p>)}
+          : <p className="text-sm text-text-muted">Enter your username, the team code and a new password. No team code? Leave it and the new password empty, and Brandon or Nate will send you a temporary password.</p>)}
         {recover && <>
           <p className="text-sm text-text-muted">For admins only. Enter the setup code, your username (not your email) and a new password.</p>
           <Field label="Setup code"><input className={input} type="password" required autoComplete="off" onChange={set('code')} /></Field>
@@ -109,12 +114,16 @@ function AuthForm({ mode, onDone }) {
           <Field label="Your name"><input className={input} required autoComplete="name" onChange={set('name')} /></Field>
         </>}
         {mode !== 'change-password' && <Field label="Username"><input className={input} required autoCapitalize="none" autoComplete="username" onChange={set('username')} /></Field>}
+        {forgot && !asked && <>
+          <Field label="Team code"><input className={input} autoCapitalize="none" autoComplete="off" onChange={set('code')} /></Field>
+          <Field label="New password (6+ characters)"><input className={input} type="password" minLength={6} required={!!String(f.code || '').trim()} autoComplete="new-password" onChange={set('password')} /></Field>
+        </>}
         {mode === 'change-password' && <>
           <Field label="Temporary password"><input className={input} type="password" required autoComplete="current-password" onChange={set('current')} /></Field>
-          <Field label="New password (10+ characters)"><input className={input} type="password" required minLength={10} autoComplete="new-password" onChange={set('next')} /></Field>
+          <Field label="New password (6+ characters)"><input className={input} type="password" required minLength={6} autoComplete="new-password" onChange={set('next')} /></Field>
         </>}
-        {mode !== 'change-password' && !forgot && <Field label={mode === 'setup' ? 'Password (10+ characters)' : recover ? 'New password (10+ characters)' : 'Password'}><input key={recover ? 'new' : 'cur'} className={input} type="password" required minLength={mode === 'setup' || recover ? 10 : undefined} autoComplete={mode === 'setup' || recover ? 'new-password' : 'current-password'} onChange={set('password')} /></Field>}
-        {!(forgot && asked) && <button type="submit" disabled={busy} className={`${primaryBtn} w-full`}>{busy ? 'One moment...' : forgot ? 'Send request' : 'Continue'}</button>}
+        {mode !== 'change-password' && !forgot && <Field label={mode === 'setup' ? 'Password (6+ characters)' : recover ? 'New password (6+ characters)' : 'Password'}><input key={recover ? 'new' : 'cur'} className={input} type="password" required minLength={mode === 'setup' || recover ? 6 : undefined} autoComplete={mode === 'setup' || recover ? 'new-password' : 'current-password'} onChange={set('password')} /></Field>}
+        {!(forgot && asked) && <button type="submit" disabled={busy} className={`${primaryBtn} w-full`}>{busy ? 'One moment...' : forgot ? (String(f.code || '').trim() ? 'Set new password' : 'Send request') : 'Continue'}</button>}
         {mode === 'login' && <button type="button" className="w-full text-center text-sm font-semibold text-primary underline-offset-2 hover:underline" onClick={() => { setForgot(!forgot && !recover); setRecover(false); setAsked(false); setError(''); }}>{forgot || recover ? 'Back to log in' : 'Forgot password?'}</button>}
         {mode === 'login' && forgot && !asked && <button type="button" className="w-full text-center text-xs text-text-muted underline-offset-2 hover:underline" onClick={() => { setForgot(false); setRecover(true); setError(''); }}>Admin and locked out? Use the setup code</button>}
       </form>
@@ -690,7 +699,8 @@ function PersonWeek({ person, onEdit, onAdd, onPaid, onlyWorked }) {
   );
 }
 
-function TeamSetup({ me, users, presets, reload, onActed, resetRequests = [] }) {
+function TeamSetup({ me, users, presets, reload, onActed, resetRequests = [], teamCode = '' }) {
+  const [code, setCode] = useState(teamCode);
   const blank = () => ({ preset: '', name: '', username: '', role: 'caller', hourlyRate: '', startDate: centralDay() });
   const [f, setF] = useState(blank);
   const [credential, setCredential] = useState(null);
@@ -741,6 +751,11 @@ function TeamSetup({ me, users, presets, reload, onActed, resetRequests = [] }) 
           </li>
         ))}
       </ul>
+      <form onSubmit={(e) => { e.preventDefault(); run({ action: 'set-team-code', code }); }} className="mt-4 flex flex-wrap items-end gap-3 border-t border-slate-200 pt-4 text-sm">
+        <Field label="Team code (callers use it to reset their own password)"><input className={input} autoCapitalize="none" autoComplete="off" placeholder="e.g. roof2026" value={code} onChange={(e) => setCode(e.target.value)} /></Field>
+        <button type="submit" className={quietBtn}>Save team code</button>
+        <span className="text-text-muted">{teamCode ? `Current code: ${teamCode}. Give it to callers; on the login page they tap Forgot password?` : 'No code set: callers have to ask an admin for a reset.'}</span>
+      </form>
       <form onSubmit={add} className="mt-4 grid gap-3 border-t border-slate-200 pt-4 sm:grid-cols-3 lg:grid-cols-7">
         <Field label="Add"><select className={input} value={f.preset} onChange={set('preset')}><option value="">Someone else</option>{available.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select></Field>
         {!f.preset && <Field label="Name"><input className={input} required onChange={set('name')} value={f.name} /></Field>}
@@ -841,7 +856,7 @@ function AdminView({ me, onLogout, week, onWeek, onActed }) {
       {data && view === 'month' && data.report.mondays && <MonthView report={data.report} month={month} onOpenWeek={openWeek} />}
       {data && data.resetRequests?.length > 0 && <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{data.resetRequests.map((r) => r.name.split(' ')[0]).join(', ')} asked for a new password. See Password help under People and logins.</p>}
       {data && view === 'month' && data.requests.length > 0 && <p className="text-sm text-amber-800">{data.requests.length} open fix request{data.requests.length > 1 ? 's' : ''}. Switch to Week to see {data.requests.length > 1 ? 'them' : 'it'}.</p>}
-      {data && view === 'month' && <TeamSetup me={me} users={data.users} presets={data.presets} reload={load} onActed={onActed} resetRequests={data.resetRequests} />}
+      {data && view === 'month' && <TeamSetup me={me} users={data.users} presets={data.presets} reload={load} onActed={onActed} resetRequests={data.resetRequests} teamCode={data.teamCode} />}
       {data && view === 'week' && !data.report.mondays && !data.report.today && <>
         <p role="status" className="text-xs text-text-muted">{updating ? 'Updating calls...' : data.report.callsUpdatedAt ? `Calls updated ${formatTime(data.report.callsUpdatedAt)} Central` : ''}</p>
         {!updating && !data.report.callsConnected && <ErrorText>Call records could not be loaded right now. Hours are still correct.</ErrorText>}
@@ -854,7 +869,7 @@ function AdminView({ me, onLogout, week, onWeek, onActed }) {
         {data.report.people.map((p) => <PersonWeek key={p.id} person={p} onEdit={editShift} onAdd={addHours} onPaid={editPaid} onlyWorked={onlyWorked} />)}
         {!data.report.people.length && <Card><p className="text-sm text-text-muted">Nobody on the timesheet this week. People show from their start date.</p></Card>}
         <p className="flex items-start gap-2 text-xs text-text-muted"><Phone className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> Calls come live from WAVV and the GHL dialer. For WAVV, Reached means a real person answered. For GHL, it can include voicemail pickups. On calls is connected time, including voicemails.</p>
-        <TeamSetup me={me} users={data.users} presets={data.presets} reload={load} onActed={onActed} resetRequests={data.resetRequests} />
+        <TeamSetup me={me} users={data.users} presets={data.presets} reload={load} onActed={onActed} resetRequests={data.resetRequests} teamCode={data.teamCode} />
       </>}
       {paid && <PaidEditor editor={paid} onClose={() => setPaid(null)} onSaved={() => { setPaid(null); load(); }} />}
       {editor && data && <ShiftEditor editor={editor} people={data.users} onClose={() => setEditor(null)} onSaved={() => { setEditor(null); load(); }} />}

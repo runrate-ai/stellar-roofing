@@ -21,6 +21,33 @@ export async function POST(request) {
       await stopActing();
       return json({ ok: true });
     }
+    if (body.action === 'self-reset') {
+      // A caller picks a new password on the spot with the team code an admin gave them.
+      const username = String(body.username || '').trim().toLowerCase();
+      const wrong = () => json({ error: 'Username or team code is wrong.' }, 403);
+      const setting = await q(`SELECT value FROM team_settings WHERE key='team_code'`);
+      const teamCode = setting[0]?.value;
+      if (!teamCode) return json({ error: 'No team code is set yet. Leave the team code empty to ask Brandon or Nate instead.' }, 400);
+      if (!/^[a-z0-9._-]{3,30}$/.test(username)) return wrong();
+      const rows = await q('SELECT id, role, failed_logins, locked_until FROM team_users WHERE username=$1 AND active', [username]);
+      const person = rows[0];
+      if (!person) return wrong();
+      if (person.locked_until && new Date(person.locked_until) > new Date()) return json({ error: 'Too many tries. Wait 15 minutes and try again.' }, 429);
+      if (!safeEqual(String(body.code || '').trim().toLowerCase(), teamCode.toLowerCase())) {
+        const fails = person.failed_logins + 1;
+        const lock = fails >= 5 ? new Date(Date.now() + 15 * 60000).toISOString() : null;
+        await q('UPDATE team_users SET failed_logins=$1, locked_until=$2 WHERE id=$3', [lock ? 0 : fails, lock, person.id]);
+        return wrong();
+      }
+      if (person.role === 'admin') return json({ error: 'Admins use "Admin and locked out?" with the setup code.' }, 403);
+      if (String(body.password || '').length < 6) return json({ error: 'Use at least 6 characters.' }, 400);
+      await q('UPDATE team_users SET password_hash=$1, must_change=false, failed_logins=0, locked_until=NULL WHERE id=$2', [await hashPassword(String(body.password)), person.id]);
+      await endAllSessions(person.id);
+      await q(`UPDATE team_reset_requests SET status='done' WHERE user_id=$1 AND status='open'`, [person.id]);
+      await logAdminAction(person.id, person.id, 'self-reset-password');
+      await startSession(person.id);
+      return json({ ok: true });
+    }
     if (body.action === 'forgot') {
       // Same answer whether or not the username exists, so it can't be used to guess logins.
       const username = String(body.username || '').trim().toLowerCase();
@@ -63,7 +90,7 @@ export async function POST(request) {
         const admins = await q(`SELECT username FROM team_users WHERE active AND role='admin' ORDER BY username`);
         return json({ error: `The code is right, but that is not an admin username. Use one of these: ${admins.map((u) => u.username).join(', ')}` }, 404);
       }
-      if (String(body.password || '').length < 10) return json({ error: 'Use at least 10 characters.' }, 400);
+      if (String(body.password || '').length < 6) return json({ error: 'Use at least 6 characters.' }, 400);
       await q('UPDATE team_users SET password_hash=$1, must_change=false, failed_logins=0, locked_until=NULL WHERE id=$2', [await hashPassword(String(body.password)), admin.id]);
       await endAllSessions(admin.id);
       await q(`UPDATE team_reset_requests SET status='done' WHERE user_id=$1 AND status='open'`, [admin.id]);
@@ -77,7 +104,7 @@ export async function POST(request) {
       const username = String(body.username || '').trim().toLowerCase();
       if (!code || !safeEqual(body.code || '', code)) return json({ error: 'Setup code is wrong.' }, 403);
       if (!name || !/^[a-z0-9._-]{3,30}$/.test(username)) return json({ error: 'Enter a name and a simple username.' }, 400);
-      if (String(body.password || '').length < 10) return json({ error: 'Use at least 10 characters.' }, 400);
+      if (String(body.password || '').length < 6) return json({ error: 'Use at least 6 characters.' }, 400);
       const hash = await hashPassword(String(body.password));
       const rows = await q(
         `INSERT INTO team_users (name, username, role, password_hash, must_change)
