@@ -354,3 +354,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - Swap test read twice (10:52 AM and midday): blocking stays with Juan; Krystle on Juan's numbers reaches about half as many live people. Swap left in place at Brandon's word.
 - Timesheet: admin recovery with the setup code built and published (`2b070a2`) after Brandon and Krystle were both locked out.
 - Timesheet logins loosened at Brandon's request: caller self-reset with a team code, 6-character passwords, 90-day logins (`84a148c`, `a1683b5`).
+- ~2 PM CT check: callers, Meta funnel ads (1 real funnel lead, booked, for $242 across both funnel campaigns), PostHog connector key invalid.
