@@ -349,3 +349,7 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-07 night: 5 Christmas carousels uploaded and launched live as a new campaign (`52562576659501`, $50/day, website funnel, pixel Lead). All 5 ads active / in review. Funnel campaign left at $150/day; Meta lead spend now $250/day.
 - 2026-12-07 night: Brandon paused the Christmas instant-form campaign (`52561706406901`, read back PAUSED). Meta lead spend is $200/day, all to the website funnel.
 - 2026-12-08 10:52 AM CT: swap test first read. Juan on Krystle's numbers 17.3% blocked (988 calls), Krystle on Juan's numbers 5.8% (276 calls). Blocking stays with Juan so far; full-day read still needed.
+
+## 2026-12-08
+- Swap test read twice (10:52 AM and midday): blocking stays with Juan; Krystle on Juan's numbers reaches about half as many live people. Swap left in place at Brandon's word.
+- Timesheet: admin recovery with the setup code built and published (`2b070a2`) after Brandon and Krystle were both locked out.
