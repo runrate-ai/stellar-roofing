@@ -344,3 +344,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - Brandon: "Make it a swap". The 9 PM CT task now swaps the groups: Juan's board -> Krystle's Group, Krystle's board (`01a210d9-067b-706c-9411-53ca2931464c`) -> Juan's Group, for Dec 8 only. If the second change fails it puts Juan's board back.
 
 - 2026-12-07 8:45 PM CT: WAVV number groups swapped by hand at Brandon's "ok make the swap" (no dials in the 46 min before): Juan's board -> Krystle's Group (10), Krystle's board -> Juan's Group (16); both read back. Scheduled task `juan-board-number-group-test` paused. Compare Dec 8 blocked % (Dec 7: Juan 12.5%, Krystle 3.9%), then swap back.
+- 2026-12-07 night: 5 Christmas carousels (30 slides) made, not uploaded; 10 ungrouped WAVV numbers listed for Free Caller Registry (Brandon to submit).
