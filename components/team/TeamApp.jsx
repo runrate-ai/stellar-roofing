@@ -101,7 +101,7 @@ function AuthForm({ mode, onDone }) {
           ? <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">Request sent. Brandon or Nate will send you a temporary password. Log in with it and you will pick a new one.</p>
           : <p className="text-sm text-text-muted">Enter your username. Brandon or Nate will get your request and send you a temporary password.</p>)}
         {recover && <>
-          <p className="text-sm text-text-muted">For admins only. Enter the setup code, your username and a new password.</p>
+          <p className="text-sm text-text-muted">For admins only. Enter the setup code, your username (not your email) and a new password.</p>
           <Field label="Setup code"><input className={input} type="password" required autoComplete="off" onChange={set('code')} /></Field>
         </>}
         {mode === 'setup' && <>

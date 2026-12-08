@@ -43,11 +43,14 @@ export async function POST(request) {
       const code = process.env.TEAM_SETUP_CODE;
       const username = String(body.username || '').trim().toLowerCase();
       const wrong = () => json({ error: 'Setup code or username is wrong.' }, 403);
-      if (!code || !/^[a-z0-9._-]{3,30}$/.test(username)) return wrong();
-      const rows = await q(`SELECT id, failed_logins, locked_until FROM team_users WHERE username=$1 AND active AND role='admin'`, [username]);
+      if (!code) return wrong();
+      // Forgive a pasted 'TEAM_SETUP_CODE=' prefix, quotes and spaces.
+      const given = String(body.code || '').trim().replace(/^TEAM_SETUP_CODE=/, '').replace(/^["']|["']$/g, '').trim();
+      const rows = /^[a-z0-9._-]{3,30}$/.test(username)
+        ? await q(`SELECT id, failed_logins, locked_until FROM team_users WHERE username=$1 AND active AND role='admin'`, [username]) : [];
       const admin = rows[0];
       if (admin?.locked_until && new Date(admin.locked_until) > new Date()) return json({ error: 'Too many tries. Wait 15 minutes and try again.' }, 429);
-      if (!safeEqual(body.code || '', code)) {
+      if (!safeEqual(given, code)) {
         if (admin) {
           const fails = admin.failed_logins + 1;
           const lock = fails >= 5 ? new Date(Date.now() + 15 * 60000).toISOString() : null;
@@ -55,7 +58,11 @@ export async function POST(request) {
         }
         return wrong();
       }
-      if (!admin) return wrong();
+      if (!admin) {
+        // The code is right, so it is safe to say which usernames are admins.
+        const admins = await q(`SELECT username FROM team_users WHERE active AND role='admin' ORDER BY username`);
+        return json({ error: `The code is right, but that is not an admin username. Use one of these: ${admins.map((u) => u.username).join(', ')}` }, 404);
+      }
       if (String(body.password || '').length < 10) return json({ error: 'Use at least 10 characters.' }, 400);
       await q('UPDATE team_users SET password_hash=$1, must_change=false, failed_logins=0, locked_until=NULL WHERE id=$2', [await hashPassword(String(body.password)), admin.id]);
       await endAllSessions(admin.id);
