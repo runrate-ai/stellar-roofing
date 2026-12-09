@@ -355,3 +355,6 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - Timesheet: admin recovery with the setup code built and published (`2b070a2`) after Brandon and Krystle were both locked out.
 - Timesheet logins loosened at Brandon's request: caller self-reset with a team code, 6-character passwords, 90-day logins (`84a148c`, `a1683b5`).
 - ~2 PM CT check: callers, Meta funnel ads (1 real funnel lead, booked, for $242 across both funnel campaigns), PostHog connector key invalid.
+
+## 2026-12-09
+- Juan was nearly out of fresh leads. The Nov 17 HailTrace export has no Rutherford phones, so no new area could be built. Matched all WAVV and GHL call records against the cleaned lists and loaded the 3,548 never-dialed Antioch and Goodlettsville homeowners (2015+ neighborhoods cut) on a new WAVV board for Juan, owner changed to Juan. Swap of number groups kept at Brandon's request. Brandon to pull a new HailTrace export for Rutherford.
