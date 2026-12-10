@@ -57,7 +57,7 @@ Then confirm:
 |---|---|
 | "I'm not interested." | "Totally fair. Is that because the roof's newer, or you've already had it looked at?" (If newer or already handled, thank them and end the call.) |
 | "How much is a roof?" | "It depends on size and pitch, which is why Nate comes out. You'll get a written estimate on the spot, and it's free." |
-| "I already have a roofer." | "Good. A second written estimate costs nothing, and we'll match a comparable written quote." |
+| "I already have a roofer." | "Good. A second written estimate costs nothing, and on a true apples-to-apples written quote, same scope and same materials, we'll match it and beat it by $250." |
 | "Just send me something." | "I can, but a price without looking at the roof is a guess. It's 15 minutes. Would [day] or [day] be easier?" |
 | "Is this a sales call?" | "It's a call to offer a free inspection. If you don't need one, I'll let you go." |
 
@@ -71,7 +71,7 @@ Then go to step 2. Same rule applies: only use it for an area where Stellar has 
 
 ## Rules for every caller
 
-- **Only say true things.** Stick to what we can back up: free inspections and written estimates, lifetime workmanship warranty on replacements, licensed and insured, in business since 2020, and based in Goodlettsville. Never invent storms, neighbors' names, discounts, or deadlines.
+- **Only say true things.** Stick to what we can back up: free inspections and written estimates, lifetime workmanship warranty on replacements, licensed, insured and bonded, in business since 2020, and based in Goodlettsville. Never invent storms, neighbors' names, discounts, or deadlines.
 - **No storm or insurance promises.** Don't say insurance will pay. It's fine to say we photograph damage and can meet the adjuster on-site.
 - **Retail offers only.** Free gutters and the Dog Oasis day only apply to retail (non-insurance) replacements. Don't use them on storm or insurance calls.
 - **Do Not Call lists.** Respect anyone on the Do Not Call list and anyone who asks not to be called again. Mark them in the CRM right away.

@@ -5,3 +5,4 @@ node_modules/
 .env*.local
 /.pipeline/
 .vercel
+scripts/companycam-to-jobnimbus/migrated.json

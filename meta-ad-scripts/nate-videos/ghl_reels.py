@@ -84,6 +84,57 @@ At Stellar we wanted to change that whole process. Tell us about your roof and w
 ❌ No obligation
 
 Your price comes down to a few things: the square footage, the eaves, the material you pick, and how steep the roof is. That's it.""")),
+ 8: ("stellar-nate-puppy-promise-42s-style3-916.mp4", "2026-12-05", cap("""Roof day is loud. Your dog doesn't have to sit through it. 🐶
+
+Nate loves dogs, and he knows construction day is rough on them: the noise, the strangers, and nails on the ground so they can't go out in the yard.
+
+So on retail roof replacements, we treat your dog to a day at Dog Oasis, a local, family-operated spot right here in Goodlettsville, while we work on your roof.
+
+We call it the Stellar Puppy Promise. 🐾""")),
+ 9: ("stellar-nate-who-installs-your-roof-50s-style3-916.mp4", "2026-12-08", cap("""One question most homeowners forget to ask: who is actually installing my roof? 🤔
+
+A price can sound great on paper. But the people on your roof matter just as much as the number on the quote.
+
+Before you sign, ask who the crew is and whether the company has worked with them before.
+
+Quality and workmanship are what Nate cares about most. That's why every Stellar roof replacement comes with a lifetime workmanship warranty.""")),
+ 10: ("stellar-nate-quote-challenge-40s-style3-916.mp4", "2026-12-10", cap("""Nashville homeowners, Nate has a challenge for you. 💪
+
+Getting your roof done soon, or even next year? Send us the quotes you're getting. We'll break them down and compare them apples to apples.
+
+You should be able to look at any quote and explain what's getting done, why, how, and with what materials. If you can't, it's time to get some different quotes.
+
+Comment the word QUOTE and we'll get you started. 👇""")),
+ 11: ("stellar-nate-honest-assessment-49s-style3-916.mp4", "2026-12-12", cap("""Nobody wakes up and says, "I feel like buying a roof today." 😅
+
+What homeowners really want is an honest assessment, and to know they made the right decision.
+
+So when we come out, you get a full written estimate and a detailed photo report of what's going on with your roof.
+
+Then you decide. It's your property. It's your castle. 🏰""")),
+ 12: ("stellar-nate-cheap-roof-ads-35s-style3-916.mp4", "2026-12-15", cap("""You've seen the roof ads while scrolling. A big price in big numbers. 👀
+
+But a price by itself doesn't tell you what you're getting. What matters is what's in the quote: the materials, the work, and what's been left out.
+
+Every Stellar quote comes with a detailed list of exactly what we're doing and why.
+
+Give us the chance to quote your roof and compare it apples to apples with the others.""")),
+ 13: ("stellar-nate-same-crew-52s-style3-916.mp4", "2026-12-17", cap("""A little about Nate, the owner of Stellar Roofing & Restorations. 👋
+
+He worked his way through roofing companies big and small before starting Stellar, and saw the good, the bad and the ugly along the way.
+
+What stuck with him: workmanship and quality come first. As he puts it, it doesn't matter how much you like your roofer if the roof is bad.
+
+That's what he built Stellar around.""")),
+ 14: ("stellar-nate-why-we-are-different-26s-style3-916.mp4", "2026-12-19", cap("""Why is Stellar a little different? 🏠
+
+You don't need to be home for your estimate. And nobody is going to sit at your dinner table for an hour and a half trying to convince you.
+
+❌ No hassle
+❌ No long sales pitch
+❌ No obligation
+
+Fill out the form and we'll send your written estimate to your inbox.""")),
 }
 REC = HERE / "reels-scheduled.json"
 
@@ -133,7 +184,11 @@ def main():
     if len(match) != 1:
         sys.exit(f"Expected exactly one Facebook account named {ghl_fb.PAGE_NAME!r}")
     acct = match[0]
-    user_id = ghl_fb.call("GET", f"/users/?locationId={LOC}")["users"][0]["id"]
+    users = ghl_fb.call("GET", f"/users/?locationId={LOC}")["users"]
+    mine = [u for u in users if (u.get("name") or "").strip().lower() == "brandon boswell"]
+    if len(mine) != 1:           # the first user in the list is not Brandon (it was Andrew Wagner), so never fall back to it
+        sys.exit("Could not find the GHL user Brandon Boswell")
+    user_id = mine[0]["id"]
     for n in nums:
         fn, day, text = PLAN[n]
         src = REELS / fn
