@@ -362,3 +362,5 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-09 evening: cleaned 2 new HailTrace files (203,797 rows -> 28,341), loaded 11,462 to a new WAVV board for Krystle (Mt Juliet + Lebanon + Hermitage) and 16,850 onto Juan's Fresh board; batch tag `cold list - hailtrace dec 9`. Juan's blocked rate fell to 2% on the fresh list. Decided: do not rotate Krystle's numbers until a full day on the new board.
 
 - 2026-12-09 (night): Ads review Dec 7-9 (funnel $355 / 1 lead; clicks lost before page load, form too long). Built instant form draft "Form 11 - Xmas - Nashville area filter" in Business Suite with conditional logic (out of area, renters, mobile homes closed out), offer in the headline, end button to the funnel booking page. Not published; no ad, GHL or budget change.
+
+- 2026-12-09 (night, later): Form 11 area question changed to 50 miles of Goodlettsville. The 3 Christmas lead ad sets moved from 50 mi around Nashville to 50 mi around Goodlettsville (live read-back done).
