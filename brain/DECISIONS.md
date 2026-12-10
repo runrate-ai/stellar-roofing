@@ -87,3 +87,5 @@ Why: 26 of 55 Facebook leads from Nov 7 to Dec 7 were outside the core area and 
 Brandon: "only 10 are being given away and theres only 7 left". The Facebook funnel page shows this (`tvsTotal` / `tvsLeft` in `lib/funnels.js`, entry `christmas`). Update `tvsLeft` only from a count Brandon or Nate gives; never guess. The page also has a 10-minute per-visitor timer at Brandon's request; its wording must not say the offer or a hold expires at zero.
 
 - 2026-12-09: Service area for lead ads = homes within 50 miles of Goodlettsville, TN, not 'Middle Tennessee' (Brandon). Form 11 asks it that way. The funnel's county ZIP list and the ads' 50-mile-around-Nashville targeting predate this and have not been changed.
+
+- 2026-12-09: Meta lead campaigns are capped at $200/day total (Brandon). Split set that night: Form 11 instant-form ads $125, website funnel $75, carousels paused.

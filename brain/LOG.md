@@ -368,3 +368,5 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-09 (night, later): Booking page get.thestellarroofing.com/christmas/book published (Nate's uncut 36 s video + calendar, no Lead pixel event), commit decb02e. Form 11 draft button re-pointed to it. Form 11 still not published.
 
 - 2026-12-09 (night, later): Form 11 published in Business Suite; mapped in GHL (5 new 'FB form - ...' text fields) and added to workflow 1.1's trigger. Ads not switched yet.
+
+- 2026-12-09 (late night): Form 11 ads live: instant-form campaign on at $125/day with 5 ads on Form 11, funnel cut to $75/day, carousels paused. Brandon's Meta lead cap: $200/day.
