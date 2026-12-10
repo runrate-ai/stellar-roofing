@@ -364,3 +364,5 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-09 (night): Ads review Dec 7-9 (funnel $355 / 1 lead; clicks lost before page load, form too long). Built instant form draft "Form 11 - Xmas - Nashville area filter" in Business Suite with conditional logic (out of area, renters, mobile homes closed out), offer in the headline, end button to the funnel booking page. Not published; no ad, GHL or budget change.
 
 - 2026-12-09 (night, later): Form 11 area question changed to 50 miles of Goodlettsville. The 3 Christmas lead ad sets moved from 50 mi around Nashville to 50 mi around Goodlettsville (live read-back done).
+
+- 2026-12-09 (night, later): Booking page get.thestellarroofing.com/christmas/book published (Nate's uncut 36 s video + calendar, no Lead pixel event), commit decb02e. Form 11 draft button re-pointed to it. Form 11 still not published.
