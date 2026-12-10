@@ -366,3 +366,5 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-09 (night, later): Form 11 area question changed to 50 miles of Goodlettsville. The 3 Christmas lead ad sets moved from 50 mi around Nashville to 50 mi around Goodlettsville (live read-back done).
 
 - 2026-12-09 (night, later): Booking page get.thestellarroofing.com/christmas/book published (Nate's uncut 36 s video + calendar, no Lead pixel event), commit decb02e. Form 11 draft button re-pointed to it. Form 11 still not published.
+
+- 2026-12-09 (night, later): Form 11 published in Business Suite; mapped in GHL (5 new 'FB form - ...' text fields) and added to workflow 1.1's trigger. Ads not switched yet.
