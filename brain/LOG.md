@@ -370,3 +370,5 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-09 (night, later): Form 11 published in Business Suite; mapped in GHL (5 new 'FB form - ...' text fields) and added to workflow 1.1's trigger. Ads not switched yet.
 
 - 2026-12-09 (late night): Form 11 ads live: instant-form campaign on at $125/day with 5 ads on Form 11, funnel cut to $75/day, carousels paused. Brandon's Meta lead cap: $200/day.
+
+- 2026-12-10: Brandon paused the website funnel ads and one instant-form ad himself; Claude only read the account. Gave an opinion on the awareness ads (no proof they lift lead ads; value is the retargeting audience). Committed older reel/cold-call-script changes (83e0c7c).
