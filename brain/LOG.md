@@ -376,3 +376,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-11: Form 11 ads read: $180, 22 form opens, 0 leads. Built Form 12 draft (2 questions: 50 mi of Goodlettsville, house/trailer/apartment; apartment and out-of-area close; Form 10 headline; booking page ending). Not published. Lead supply checked: Juan ~8 days, Krystle ~3.5 days.
 - 2026-12-11 (later): Form 12 published (id 4482518048669552), mapped in GHL, added to workflow 1.1 trigger. No ad switched yet.
 - 2026-12-11 (later): 4 live instant-form ads switched to Form 12 (in review); retargeting draft ads re-pointed to Form 12, still unpublished.
+- 2026-12-11 (later): retargeting campaign published at $25/day on Form 12. Daily Meta spend as set: $150 leads + ~$58 awareness.
