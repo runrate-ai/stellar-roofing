@@ -372,3 +372,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-09 (late night): Form 11 ads live: instant-form campaign on at $125/day with 5 ads on Form 11, funnel cut to $75/day, carousels paused. Brandon's Meta lead cap: $200/day.
 
 - 2026-12-10: Brandon paused the website funnel ads and one instant-form ad himself; Claude only read the account. Gave an opinion on the awareness ads (no proof they lift lead ads; value is the retargeting audience). Committed older reel/cold-call-script changes (83e0c7c).
+- 2026-12-10 (later): retargeting campaign for the video-viewer list staged as a Meta draft (not published) at Brandon's request; new Form 10+11 submitted exclude audience created. WAVV check for Dec 9-10: both callers at 3.0% blocked on Dec 10.
