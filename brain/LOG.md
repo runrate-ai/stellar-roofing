@@ -381,3 +381,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 ## 2026-12-13
 - AEO for ChatGPT: checked AI crawlers can read the live site (they can). Built locally, not committed: FAQ answers in the HTML, schema founder/sameAs/logo, About facts table, /llms.txt, 2 extra Q&As on 5 city pages, removed two unconfirmed response-time answers and a "based in Nashville" line. Build passed. Told Brandon reviews and listings (Bing Places, Yelp, BBB) matter more than site changes.
 - 2026-12-14: AEO changes pushed live (commit 0024066) at Brandon's go; live pages checked as ChatGPT's crawler.
+- 2026-12-14: Callers check (Dec 8-12: Juan 5 appointments, Krystle 2; Saturday blocked 21% / 17%). Moved the 10 ungrouped WAVV numbers into Krystle's Group (Juan dials from it; now 20).
