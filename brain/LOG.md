@@ -377,3 +377,6 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-11 (later): Form 12 published (id 4482518048669552), mapped in GHL, added to workflow 1.1 trigger. No ad switched yet.
 - 2026-12-11 (later): 4 live instant-form ads switched to Form 12 (in review); retargeting draft ads re-pointed to Form 12, still unpublished.
 - 2026-12-11 (later): retargeting campaign published at $25/day on Form 12. Daily Meta spend as set: $150 leads + ~$58 awareness.
+
+## 2026-12-13
+- AEO for ChatGPT: checked AI crawlers can read the live site (they can). Built locally, not committed: FAQ answers in the HTML, schema founder/sameAs/logo, About facts table, /llms.txt, 2 extra Q&As on 5 city pages, removed two unconfirmed response-time answers and a "based in Nashville" line. Build passed. Told Brandon reviews and listings (Bing Places, Yelp, BBB) matter more than site changes.
