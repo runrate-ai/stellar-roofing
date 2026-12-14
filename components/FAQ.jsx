@@ -15,15 +15,16 @@ export default function FAQ({ faqs, heading = "Frequently Asked Questions" }) {
                 onClick={() => setOpen(open === i ? null : i)}
                 className="w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-text-dark hover:text-primary transition-colors"
                 aria-expanded={open === i}
+                aria-controls={`faq-answer-${i}`}
               >
                 <span>{faq.question}</span>
                 <ChevronDown size={20} className={`flex-shrink-0 ml-4 transition-transform ${open === i ? 'rotate-180' : ''}`} />
               </button>
-              {open === i && (
-                <div className="px-6 pb-5 text-text-muted leading-relaxed">
-                  {faq.answer}
-                </div>
-              )}
+              {/* Always in the HTML (hidden with CSS when closed) so search engines
+                  and AI assistants can read the answer without clicking. */}
+              <div id={`faq-answer-${i}`} className={`px-6 pb-5 text-text-muted leading-relaxed ${open === i ? '' : 'hidden'}`}>
+                {faq.answer}
+              </div>
             </div>
           ))}
         </div>

@@ -21,6 +21,8 @@ const faqs = [
   { question: "Do you serve Mount Juliet, TN?", answer: "Yes. Mount Juliet is one of our regular service areas in Wilson County, east of Nashville. We handle roof replacements, repairs, storm damage inspections, and insurance claims throughout the area." },
   { question: "How much does a roof replacement cost in Mount Juliet?", answer: "Most roof replacements in Mount Juliet range from $15,000 to $30,000 depending on roof size, pitch, and materials. We provide free written estimates with no obligation." },
   { question: "Is Mount Juliet at risk for storm and hail damage?", answer: "Yes. Wilson County sits in Middle Tennessee's storm corridor and sees the same hail and wind activity as Nashville and surrounding areas. We provide free post-storm inspections and handle insurance claims from start to finish." },
+  { question: "Where is Stellar Roofing located relative to Mount Juliet?", answer: "Our office is at 110 Space Park N in Goodlettsville, TN 37072, just north of Nashville. We serve Mount Juliet from there." },
+  { question: "Is Stellar Roofing licensed and insured, and is there a warranty?", answer: "Yes. Stellar Roofing & Restorations is licensed, insured and bonded, and every roof replacement comes with a lifetime workmanship warranty. Inspections and written estimates in Mount Juliet are free." },
 ];
 
 export default function MountJulietPage() {

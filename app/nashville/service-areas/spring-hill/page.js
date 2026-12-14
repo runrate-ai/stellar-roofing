@@ -21,6 +21,8 @@ const faqs = [
   { question: "Do you serve Spring Hill, TN?", answer: "Yes. Spring Hill is one of our active service areas in Middle Tennessee. We serve homeowners throughout Spring Hill, including both the Williamson and Maury County portions of the city." },
   { question: "How much does a roof replacement cost in Spring Hill?", answer: "Most roof replacements in Spring Hill range from $15,000 to $30,000 depending on roof size, pitch, and materials. We provide free written estimates with no obligation." },
   { question: "Do Spring Hill roofs have storm damage issues?", answer: "Yes. Spring Hill is in the path of Middle Tennessee's storm systems. Hail and wind events regularly affect the area, and many Spring Hill homeowners have storm damage that qualifies for an insurance claim. We provide free inspections and full claims assistance." },
+  { question: "Where is Stellar Roofing located relative to Spring Hill?", answer: "Our office is at 110 Space Park N in Goodlettsville, TN 37072, just north of Nashville. We serve Spring Hill from there." },
+  { question: "Is Stellar Roofing licensed and insured, and is there a warranty?", answer: "Yes. Stellar Roofing & Restorations is licensed, insured and bonded, and every roof replacement comes with a lifetime workmanship warranty. Inspections and written estimates in Spring Hill are free." },
 ];
 
 export default function SpringHillPage() {

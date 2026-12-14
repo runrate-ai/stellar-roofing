@@ -21,6 +21,8 @@ const faqs = [
   { question: "Do you serve Smyrna, TN?", answer: "Yes. Smyrna is one of our regular service areas in Rutherford County. We handle roof replacements, repairs, storm damage inspections, and insurance claims throughout the Smyrna area." },
   { question: "How much does a roof replacement cost in Smyrna?", answer: "Most roof replacements in Smyrna range from $15,000 to $28,000 depending on roof size, pitch, and materials. We provide free written estimates with no obligation." },
   { question: "Do you work near the Nissan plant in Smyrna?", answer: "Yes. We serve residential and commercial properties throughout Smyrna, including neighborhoods near the Smyrna industrial corridor and the residential areas surrounding them." },
+  { question: "Where is Stellar Roofing located relative to Smyrna?", answer: "Our office is at 110 Space Park N in Goodlettsville, TN 37072, just north of Nashville. We serve Smyrna from there." },
+  { question: "Is Stellar Roofing licensed and insured, and is there a warranty?", answer: "Yes. Stellar Roofing & Restorations is licensed, insured and bonded, and every roof replacement comes with a lifetime workmanship warranty. Inspections and written estimates in Smyrna are free." },
 ];
 
 export default function SmyrnaPage() {

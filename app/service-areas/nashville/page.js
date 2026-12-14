@@ -16,9 +16,9 @@ export const metadata = {
 };
 
 const faqs = [
-  { question: "Are you a local Nashville roofing company?", answer: "Yes. Stellar Roofing & Restorations is based in Nashville and serves the greater Middle Tennessee area. We're your neighbors, not a national franchise, and we care about our reputation in this community." },
+  { question: "Are you a local Nashville roofing company?", answer: "Yes. Stellar Roofing & Restorations is based at 110 Space Park N in Goodlettsville, just north of Nashville, and serves the greater Middle Tennessee area. We're your neighbors, not a national franchise, and we care about our reputation in this community." },
   { question: "Do you serve all Nashville neighborhoods?", answer: "Yes, we serve all Nashville neighborhoods including East Nashville, Bellevue, Antioch, Madison, Donelson, Green Hills, 12 South, The Nations, Germantown, and more. If you're in Davidson County, we've got you covered." },
-  { question: "How quickly can you get to my Nashville home?", answer: "For standard inspections and estimates, we're typically available within a few days. For urgent repairs or storm damage situations, we prioritize getting out as quickly as possible." },
+  { question: "How quickly can you get to my Nashville home?", answer: "Fill out the short form on this page or call us, and we'll set a time for a free inspection. We answer the phone 24/7, so if you have an active leak or storm damage, call and we'll prioritize it." },
 ];
 
 export default function NashvillePage() {

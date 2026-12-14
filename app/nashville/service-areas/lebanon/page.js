@@ -21,6 +21,8 @@ const faqs = [
   { question: "Do you serve Lebanon, TN?", answer: "Yes. Lebanon is one of our service areas in Wilson County, east of Nashville. We handle roof replacements, repairs, storm damage inspections, and insurance claims throughout the Lebanon area." },
   { question: "How much does a roof replacement cost in Lebanon, TN?", answer: "Most roof replacements in Lebanon range from $14,000 to $28,000 depending on roof size, pitch, and materials. We provide free written estimates with no obligation." },
   { question: "Do you handle storm damage in Lebanon?", answer: "Yes. Wilson County sees the same storm activity as the rest of Middle Tennessee. We offer free post-storm inspections and handle insurance claims from documentation through completion." },
+  { question: "Where is Stellar Roofing located relative to Lebanon?", answer: "Our office is at 110 Space Park N in Goodlettsville, TN 37072, just north of Nashville. We serve Lebanon from there." },
+  { question: "Is Stellar Roofing licensed and insured, and is there a warranty?", answer: "Yes. Stellar Roofing & Restorations is licensed, insured and bonded, and every roof replacement comes with a lifetime workmanship warranty. Inspections and written estimates in Lebanon are free." },
 ];
 
 export default function LebanonPage() {

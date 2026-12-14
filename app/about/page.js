@@ -5,14 +5,36 @@ import { CheckCircle2, Shield, BadgeCheck, MapPin, Users } from 'lucide-react';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import SchemaMarkup from '../../components/SchemaMarkup';
 import { localBusinessSchema } from '../../lib/schema';
+import ShingleBrands from '../../components/ShingleBrands';
 import config from '../../lib/config';
 
 const nashville = config.locations.nashville;
 const boise = config.locations.boise;
+const office = nashville.address;
+
+// Plain statements of fact, one per row, so people and AI assistants can lift
+// them directly. Confirmed claims only (see CLAUDE.md "Honesty in copy").
+const facts = [
+  ['Company', config.business.legalName],
+  ['Owner', `${config.business.ownerFullName}, who also does the roof inspections`],
+  ['In business since', String(config.business.yearFounded)],
+  ['Office', `${office.street}, ${office.city}, ${office.state} ${office.zip}`],
+  ['Phone (Goodlettsville / Nashville)', `${nashville.phone}, answered 24 hours a day, 7 days a week`],
+  ['Phone (Boise, ID)', boise.phone],
+  ['Middle Tennessee service area', `Goodlettsville, ${nashville.serviceAreas.map(a => a.city).join(', ')}`],
+  ['Services', config.services.map(s => s.name).join(', ')],
+  ['Roof types', 'Asphalt shingle and metal roofs, residential and commercial'],
+  ['Inspections and estimates', 'Free roof inspections and free written estimates, with no obligation'],
+  ['Warranty', 'Lifetime workmanship warranty on roof replacements'],
+  ['Credentials', 'Licensed, insured and bonded'],
+  ['Storm damage', 'We photograph the damage and can meet your insurance adjuster on-site'],
+  ['Financing', 'Financing options are available; our team reviews them with your written estimate'],
+  ['Member of', 'Goodlettsville Area Chamber of Commerce'],
+];
 
 export const metadata = {
   title: "About Stellar Roofing & Restorations | Nashville TN & Boise ID",
-  description: "Learn about Stellar Roofing & Restorations — serving Nashville, TN and Boise, ID. Led by owner Nate, we deliver honest service, quality craftsmanship, and lifetime warranties.",
+  description: "Learn about Stellar Roofing & Restorations — serving Nashville, TN and Boise, ID. Led by owner Nate Sneed, we deliver honest service, quality craftsmanship, and lifetime warranties.",
   alternates: { canonical: 'https://www.thestellarroofing.com/about' },
 };
 
@@ -53,7 +75,7 @@ export default function AboutPage() {
               <h2 className="text-3xl md:text-5xl font-bold text-primary mb-8">Built on Doing Things Right</h2>
               <div className="space-y-6 text-text-muted leading-relaxed text-lg">
                 <p>
-                  Stellar Roofing &amp; Restorations is led by Nate, a roofing industry veteran who built this company on a straightforward principle: give every homeowner an honest assessment, do quality work, and stand behind it.
+                  Stellar Roofing &amp; Restorations is led by owner Nate Sneed, a roofing industry veteran who built this company on a straightforward principle: give every homeowner an honest assessment, do quality work, and stand behind it.
                 </p>
                 <p>
                   What started as a Nashville, Tennessee-based roofing company has grown to serve the Treasure Valley in Boise, Idaho — bringing the same professional approach, lifetime workmanship warranty, and no-pressure philosophy to both markets.
@@ -82,6 +104,23 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FACTS AT A GLANCE (no scroll-in animation: always visible) */}
+      <section className="py-16 px-4 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-3 text-center">Stellar Roofing at a Glance</h2>
+          <p className="text-text-muted text-center mb-8">The short version, for anyone checking us out.</p>
+          <dl className="border border-primary/10 rounded-2xl overflow-hidden divide-y divide-primary/10">
+            {facts.map(([label, value]) => (
+              <div key={label} className="grid sm:grid-cols-3 gap-1 sm:gap-4 px-5 py-4 odd:bg-bg-alt">
+                <dt className="font-semibold text-primary">{label}</dt>
+                <dd className="sm:col-span-2 text-text-muted">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ShingleBrands className="mt-6 text-center" />
         </div>
       </section>
 
