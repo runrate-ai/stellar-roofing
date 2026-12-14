@@ -4,7 +4,18 @@ Written by Alfred (Brandon's Muse) on Dec 14, 2026, so Claude Code has the full 
 
 Full build checklist: `CAMPAIGN-6299-CHECKLIST.md` (pushed alongside this file).
 
-## Status at a glance
+## UPDATE — Dec 14, 2026, ~12:10 PM ET (supersedes the status lines below)
+
+Everything below this section was written before the build. Current state:
+
+- **Campaign BUILT and LIVE.** At Brandon's "Build it" (11:19 AM) and "Turn it on now" (11:34 AM), campaign "Leads || Dec 14 2026 || $6,299 Offer || ABO" (52563892611901) was built and activated: video ad set 52563892658501 ($50/day, 1 ad — Nate $6,299 video, new creative, /month-free copy) + image ad set 52563892667901 ($50/day, all 18 images). Nashville 50mi, living-in (home) only. Form 1161447733096982 on every creative. AI disclosure OPT_OUT per Brandon ("No AI use in these ads"). Verified on a live read ~11:38 AM: campaign, both ad sets, all 19 ads ACTIVE (13 effective ACTIVE, 4 IN_PROCESS, 2 PENDING_REVIEW clearing review — normal).
+- **Kills done at Brandon's order (verified PAUSED ~11:20 AM):** Dec 4 awareness (52561944267901), Nov 17 awareness (52558392780901), Dec 11 retargeting (52563285123501). Dec 3 Christmas campaign (52561706406901, $125/day) left running — account now runs Dec 3 $125/day + $6,299 campaign $100/day.
+- **HighLevel form mapping DONE (~11:39 AM–12:10 PM, browser):** the new form was Unmapped/Disabled in the FB Lead Ads integration; it is now mapped field-for-field like Form 6 and verified **Mapped, Enabled**. Page connected, lead sync "New leads" — new-form leads land in HighLevel as contacts.
+- **Still open:** workflow "1.1 Lead Form sms" triggers on a specific form list that could not be fully read (truncated in every builder view); whether the new form is in that list is unproven. "1.5 FB Funnel Lead - text Nate + pipeline card" fires on the fb-funnel-lead tag (texts Nate + Andrew, pipeline card). If 1.1 doesn't include the new form, leads arrive as contacts but may not get the tag that texts Nate. Session logged out and HighLevel throttled verification-code emails (3 sends from 12:00 PM produced nothing); Brandon was offered retry in ~30 min vs. checking the two screens himself.
+- **Still open:** Nate's confirmation of $6,299 is still not recorded.
+- Do NOT rebuild this campaign or re-pause/reactivate anything based on the pre-build status lines below — they are history now.
+
+## Status at a glance (pre-build, Dec 14 morning — superseded by the update above)
 
 - **Creatives: DONE and LOCKED by Brandon** ("they are good now", Dec 14). 18 images, all carrying the same offer. Do not change them without Brandon's say-so.
 - **Ad copy: SETTLED.** Video ad 1's exact copy with the "/month" removed (verbatim text below).
