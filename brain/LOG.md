@@ -384,3 +384,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-14: Callers check (Dec 8-12: Juan 5 appointments, Krystle 2; Saturday blocked 21% / 17%). Moved the 10 ungrouped WAVV numbers into Krystle's Group (Juan dials from it; now 20).
 - 2026-12-14: Checked Alfred's (Meta AI agent) $6,299 campaign end to end; added its form to GHL workflow 1.1 (was missing, so no lead texts). Open: Audience Network on, Christmas booking page for $6,299 leads, unconfirmed copy claims, $225/day vs $200 cap.
 - 2026-12-14 (later): Booking page shows the Christmas video/fine print only to xmas UTM links ($6,299 leads see a neutral page); Audience Network off in both $6,299 ad sets; Brandon approved the spend, copy, price and no-exclusion points. Note for Alfred in CLAUDE-CHANGES-TO-6299-CAMPAIGN.md.
+- 2026-12-15: Board check: Krystle ~2K never-called left, Juan ~12.7K; HailTrace files used up; Brandon pulling a new export.
