@@ -386,3 +386,4 @@ Dated each cold-list contact's neighborhood from Davidson parcel data (subdivisi
 - 2026-12-14 (later): Booking page shows the Christmas video/fine print only to xmas UTM links ($6,299 leads see a neutral page); Audience Network off in both $6,299 ad sets; Brandon approved the spend, copy, price and no-exclusion points. Note for Alfred in CLAUDE-CHANGES-TO-6299-CAMPAIGN.md.
 - 2026-12-15: Board check: Krystle ~2K never-called left, Juan ~12.7K; HailTrace files used up; Brandon pulling a new export.
 - 2026-12-15 (later): New HailTrace export cleaned to 9,428 never-called homeowners; Krystle 5,182 (Springfield area, board renamed), Juan 4,246 (Cheatham/Goodlettsville area); 9,422 created in GHL, 0 errors.
+- 2026-12-17: Caller check (Dec 14-16: 3 appointments). Krystle's board now dials Uncontacted too; 9 rested numbers back in Juan's Group (25), which Krystle dials. Juan's 8-8:30 AM blocked spike (69%) cleared after 8:30.
